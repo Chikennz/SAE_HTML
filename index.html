@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cours — Le Langage HTML & les Feuilles de Style CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>Le Langage HTML &amp; les Feuilles de Style CSS</h1>
+  <p>De la syntaxe historique aux standards modernes : structurer le fond et concevoir la mise en page</p>
+  <div class="badges">
+    <span class="badge">🏗️ Partie I — HTML</span>
+    <span class="badge">🎨 Partie II — CSS</span>
+    <span class="badge">✨ Exemples &amp; démos live</span>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="#intro">Intro HTML</a>
+  <a href="#bases">Les bases</a>
+  <a href="#contenu">Le contenu</a>
+  <a href="#formulaires">Formulaires</a>
+  <a href="#html5">HTML5</a>
+  <a href="#css-intro">Intro CSS</a>
+  <a href="#selecteurs">Sélecteurs</a>
+  <a href="#boite">Boîte &amp; couleurs</a>
+  <a href="#layout">Mises en page</a>
+</nav>
+
+<main>
+
+  <!-- ===================== PARTIE I : HTML ===================== -->
+  <div class="part-title">Partie I — Le Langage HTML</div>
+
+  <!-- 1 -->
+  <section id="intro">
+    <h2><span class="n">1</span>Introduction, historique &amp; philosophie</h2>
+    <p><strong>HTML</strong> signifie <em>HyperText Markup Language</em> (Langage de Balises Hypertexte).
+    Il constitue la brique fondamentale de toute page web.</p>
+
+    <h3>Les 4 objectifs</h3>
+    <ul>
+      <li><strong>Comprendre</strong> : le rôle du balisage dans l'architecture web.</li>
+      <li><strong>Structurer</strong> : des documents accessibles et bien référencés (SEO) grâce aux balises sémantiques HTML5.</li>
+      <li><strong>Écrire proprement</strong> : une syntaxe rigoureuse et pérenne.</li>
+      <li><strong>Séparer</strong> : strictement la structure (HTML) de la mise en forme (CSS).</li>
+    </ul>
+
+    <h3>Historique &amp; standardisation</h3>
+    <table>
+      <tr><th>Date</th><th>Standard</th><th>Rôle</th></tr>
+      <tr><td><strong>1986</strong></td><td>SGML</td><td>Norme ISO dont HTML est dérivé.</td></tr>
+      <tr><td><strong>1994</strong></td><td>W3C</td><td>L'organisme qui standardise le Web.</td></tr>
+      <tr><td><strong>1999</strong></td><td>HTML 4.01</td><td>Le HTML classique, très permissif.</td></tr>
+      <tr><td><strong>2000</strong></td><td>XHTML 1.0</td><td>Grande rigueur syntaxique (basée sur XML).</td></tr>
+      <tr><td><strong>2014</strong></td><td>HTML5</td><td>Sémantique structurelle + multimédia natif.</td></tr>
+      <tr><td><strong>Aujourd'hui</strong></td><td>WHATWG</td><td>Maintient le <em>HTML Living Standard</em> (évolue en continu).</td></tr>
+    </table>
+
+    <h3>Trois langages, trois rôles</h3>
+    <table>
+      <tr><th>Langage</th><th>Rôle (métaphore)</th><th>Exemple</th></tr>
+      <tr><td><strong>HTML</strong></td><td>Le fond, le squelette : structure et sens</td><td><code>&lt;h1&gt;Titre&lt;/h1&gt;</code></td></tr>
+      <tr><td><strong>CSS</strong></td><td>La forme, la peau : couleurs, polices, mise en page</td><td><code>h1 { color: purple; }</code></td></tr>
+      <tr><td><strong>JavaScript</strong></td><td>Les muscles : interactivité</td><td><code>alert("Salut !");</code></td></tr>
+    </table>
+  </section>
+
+  <!-- 2 -->
+  <section id="bases">
+    <h2><span class="n">2</span>Les bases : Web, URL &amp; balises</h2>
+
+    <h3>Architecture client-serveur</h3>
+    <ul>
+      <li><strong>Le client (navigateur)</strong> : envoie une <strong>requête HTTP/HTTPS</strong> et affiche la page reçue.</li>
+      <li><strong>Le serveur</strong> : stocke les pages et renvoie une <strong>réponse</strong> contenant le HTML.</li>
+    </ul>
+
+    <h3>Anatomie d'une URL</h3>
+    <p><code>https://venus.iut.fr/cours/web/index.html</code></p>
+    <table>
+      <tr><th>Segment</th><th>Rôle</th></tr>
+      <tr><td><code>https://</code></td><td>Protocole sécurisé (HTTP chiffré).</td></tr>
+      <tr><td><code>venus.iut.fr</code></td><td>Nom d'hôte (le domaine du serveur).</td></tr>
+      <tr><td><code>/cours/web/</code></td><td>Chemin du dossier sur le serveur.</td></tr>
+      <tr><td><code>index.html</code></td><td>La ressource (le fichier) demandée.</td></tr>
+    </table>
+
+    <h3>Balises &amp; attributs</h3>
+    <ul>
+      <li><strong>Balise paire</strong> : ouvrante + contenu + fermante → <code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code></li>
+      <li><strong>Balise auto-fermante</strong> : sans contenu → <code>&lt;img src="image.jpg" alt="..."&gt;</code></li>
+      <li><strong>Attribut</strong> : dans la balise ouvrante, format <code>attribut="valeur"</code></li>
+    </ul>
+
+    <h3>Bonnes pratiques d'écriture</h3>
+    <table>
+      <tr><th>Règle</th><th>✅ Valide</th><th>❌ Invalide</th></tr>
+      <tr><td>Minuscules</td><td><code>&lt;p&gt;Texte&lt;/p&gt;</code></td><td><code>&lt;P&gt;Texte&lt;/P&gt;</code></td></tr>
+      <tr><td>Guillemets</td><td><code>class="intro"</code></td><td><code>class=intro</code></td></tr>
+      <tr><td>Toujours fermer</td><td><code>&lt;p&gt;Texte&lt;/p&gt;</code></td><td><code>&lt;p&gt;Texte</code></td></tr>
+    </table>
+
+    <h3>Structure minimale d'une page HTML5</h3>
+    <pre><code><span class="tok-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span>=<span class="tok-str">"fr"</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset</span>=<span class="tok-str">"utf-8"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;meta</span> <span class="tok-attr">name</span>=<span class="tok-str">"viewport"</span> <span class="tok-attr">content</span>=<span class="tok-str">"width=device-width, initial-scale=1.0"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;title&gt;</span>Titre du document<span class="tok-tag">&lt;/title&gt;</span>
+<span class="tok-tag">&lt;/head&gt;</span>
+<span class="tok-tag">&lt;body&gt;</span>
+  <span class="tok-tag">&lt;h1&gt;</span>Bienvenue sur mon site<span class="tok-tag">&lt;/h1&gt;</span>
+  <span class="tok-tag">&lt;p&gt;</span>Premier paragraphe de contenu.<span class="tok-tag">&lt;/p&gt;</span>
+<span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+    <div class="astuce">💡 <strong>À vous de jouer</strong> : crée un fichier <code>index.html</code>, colle ce code minimal,
+    ouvre-le dans ton navigateur, puis change le titre et le paragraphe.</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="contenu">
+    <h2><span class="n">3</span>Le contenu : texte, listes, tableaux, liens, médias</h2>
+
+    <h3>Hiérarchie du texte</h3>
+    <ul>
+      <li><code>&lt;h1&gt;</code> : titre principal (unique par page) ; <code>&lt;h2&gt;</code> à <code>&lt;h6&gt;</code> : sous-titres.</li>
+      <li><code>&lt;p&gt;</code> : paragraphe · <code>&lt;em&gt;</code> : emphase (italique) · <code>&lt;strong&gt;</code> : importance forte (gras).</li>
+    </ul>
+    <div class="attn">⚠️ On évite <code>&lt;b&gt;</code> et <code>&lt;i&gt;</code> : elles n'ont pas de valeur sémantique (que du visuel).</div>
+
+    <h3>Listes &amp; tableaux</h3>
+    <ul>
+      <li><code>&lt;ul&gt;</code> : liste à puces · <code>&lt;ol&gt;</code> : liste numérotée · <code>&lt;dl&gt;</code> : définitions.</li>
+      <li>Tableaux (pour des <strong>données</strong>, jamais pour la mise en page) : <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>.</li>
+    </ul>
+
+    <h3>Liens hypertextes <code>&lt;a&gt;</code></h3>
+    <ul>
+      <li><strong>Chemin absolu</strong> : <code>&lt;a href="https://developer.mozilla.org"&gt;MDN&lt;/a&gt;</code></li>
+      <li><strong>Chemin relatif</strong> : <code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code> (portabilité du site).</li>
+      <li><strong>Ancre interne</strong> : <code>&lt;a href="#chapitre2"&gt;Aller&lt;/a&gt;</code> vers <code>&lt;h2 id="chapitre2"&gt;</code>.</li>
+    </ul>
+
+    <h3>Images &amp; conteneurs neutres</h3>
+    <p>Balise d'image : <code>&lt;img src="image.webp" alt="Description"&gt;</code></p>
+    <ul>
+      <li>L'attribut <code>alt</code> est <strong>obligatoire</strong> (accessibilité, SEO, texte de secours).</li>
+      <li>Formats recommandés : <strong>WebP, SVG, PNG, JPEG</strong>.</li>
+      <li><code>&lt;div&gt;</code> : conteneur <strong>bloc</strong> · <code>&lt;span&gt;</code> : conteneur <strong>en ligne</strong> (pour styler via CSS).</li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section id="formulaires">
+    <h2><span class="n">4</span>Les formulaires : la balise <code>&lt;form&gt;</code></h2>
+    <p>Les formulaires collectent les saisies de l'utilisateur pour les envoyer à un serveur.</p>
+    <ul>
+      <li><code>action</code> : URL du script serveur (ex. <code>traite.php</code>).</li>
+      <li><code>method</code> : méthode HTTP (<code>GET</code> ou <code>POST</code>).</li>
+    </ul>
+    <table>
+      <tr><th>Méthode</th><th>Usage</th><th>Sécurité</th></tr>
+      <tr><td><strong>GET</strong></td><td>Recherches, filtres</td><td>Données dans l'URL → <strong>non sécurisé</strong> pour du sensible.</td></tr>
+      <tr><td><strong>POST</strong></td><td>Création, mots de passe</td><td>Données dans le corps de la requête → invisibles dans l'URL.</td></tr>
+    </table>
+
+    <h3>Champs courants</h3>
+    <ul>
+      <li><code>&lt;input type="text"&gt;</code> (aussi <code>password</code>, <code>email</code>, <code>number</code>)</li>
+      <li><code>&lt;input type="radio"&gt;</code> : choix unique · <code>&lt;input type="checkbox"&gt;</code> : choix multiples</li>
+      <li><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> : menu déroulant · <code>&lt;textarea&gt;</code> : texte multi-lignes</li>
+      <li><code>&lt;label for="..."&gt;</code> : étiquette cliquable · <code>required</code> : champ obligatoire</li>
+    </ul>
+
+    <div class="demo">
+      <span class="demo-label">Démo live — un vrai formulaire stylé</span>
+      <form class="form-demo" onsubmit="return false;">
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" placeholder="Votre nom" required>
+        <label for="animal">Animal préféré :</label>
+        <select id="animal">
+          <option>Chat</option><option>Chien</option><option>Cheval</option>
+        </select>
+        <button class="btn-demo" type="submit">Envoyer</button>
+      </form>
+      <p style="font-size:.85rem;margin-top:10px;">👆 Clique dans un champ : il réagit (pseudo-classe <code>:focus</code>).</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="html5">
+    <h2><span class="n">5</span>HTML5 : la sémantique structurelle</h2>
+    <p>HTML5 remplace les suites de <code>&lt;div class="..."&gt;</code> par des balises porteuses de sens :</p>
+    <table>
+      <tr><th>Balise</th><th>Rôle sémantique</th></tr>
+      <tr><td><code>&lt;header&gt;</code></td><td>En-tête de page/section (logo, titre).</td></tr>
+      <tr><td><code>&lt;nav&gt;</code></td><td>Liens principaux de navigation.</td></tr>
+      <tr><td><code>&lt;main&gt;</code></td><td>Cœur du contenu, unique sur la page.</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td>Regroupement thématique (avec un titre).</td></tr>
+      <tr><td><code>&lt;article&gt;</code></td><td>Contenu autonome et réutilisable.</td></tr>
+      <tr><td><code>&lt;aside&gt;</code></td><td>Contenu connexe / barre latérale.</td></tr>
+      <tr><td><code>&lt;footer&gt;</code></td><td>Pied de page (mentions, crédits).</td></tr>
+    </table>
+
+    <div class="demo layout-demo">
+      <span class="demo-label">Démo — structure d'une page sémantique</span>
+      <div class="l-header">&lt;header&gt;</div>
+      <div class="l-nav">&lt;nav&gt;</div>
+      <div class="layout-row">
+        <div class="l-main">&lt;main&gt;</div>
+        <div class="l-aside">&lt;aside&gt;</div>
+      </div>
+      <div class="l-footer">&lt;footer&gt;</div>
+    </div>
+
+    <h3>Multimédia natif</h3>
+    <ul>
+      <li><code>&lt;video controls&gt;</code> et <code>&lt;audio controls&gt;</code> : lecteurs sans plugin.</li>
+      <li><code>&lt;canvas&gt;</code> : zone de dessin pilotée par JavaScript.</li>
+      <li>Obsolètes : <code>&lt;frameset&gt;</code> et <code>&lt;frame&gt;</code> (abandonnés).</li>
+    </ul>
+    <div class="astuce">🧠 <strong>À retenir</strong> : HTML structure le <em>sens</em> ; respecter les standards garantit
+    l'accessibilité ; préférer les balises dédiées aux conteneurs génériques. Références : MDN &amp; le Validateur W3C.</div>
+  </section>
+
+  <!-- ===================== PARTIE II : CSS ===================== -->
+  <div class="part-title css">Partie II — Les Feuilles de Style CSS</div>
+
+  <!-- 1 -->
+  <section id="css-intro" class="css-part">
+    <h2><span class="n">1</span>Introduction aux feuilles de style</h2>
+    <p><strong>CSS</strong> = <em>Cascading Style Sheets</em> (feuilles de style en cascade). Ce langage gère
+    tout le rendu visuel : typographie, couleurs, disposition, animations.</p>
+    <h3>Avantages de la séparation fond / forme</h3>
+    <ul>
+      <li><strong>Maintenance</strong> : modifier des milliers de pages depuis une seule feuille.</li>
+      <li><strong>Responsive</strong> : adapter l'interface à toutes les tailles d'écran.</li>
+      <li><strong>Accessibilité</strong> : le document reste lisible sans altération du sens.</li>
+    </ul>
+
+    <h3>Syntaxe d'une règle CSS</h3>
+    <p>Un <strong>sélecteur</strong> + un <strong>bloc de déclarations</strong> entre accolades, chaque
+    déclaration au format <code>propriété: valeur;</code></p>
+    <pre><code><span class="tok-sel">h2</span> {
+  <span class="tok-prop">color</span>: <span class="tok-str">#0284c7</span>;
+  <span class="tok-prop">text-align</span>: <span class="tok-str">center</span>;
+}</code></pre>
+
+    <h3>Les 3 méthodes d'application</h3>
+    <table>
+      <tr><th>Méthode</th><th>Syntaxe</th><th>Usage</th></tr>
+      <tr><td>1. Fichier externe ✅</td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td><strong>Recommandé</strong> : s'applique à tout le site.</td></tr>
+      <tr><td>2. Style interne</td><td><code>&lt;style&gt; ... &lt;/style&gt;</code></td><td>Pour une seule page.</td></tr>
+      <tr><td>3. Style en ligne</td><td><code>&lt;h1 style="color:red"&gt;</code></td><td>À éviter (mélange fond et forme).</td></tr>
+    </table>
+    <div class="astuce">💡 Cette page utilise la <strong>méthode 1</strong> : un fichier <code>style.css</code> séparé — exactement ce que le cours recommande.</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="selecteurs" class="css-part">
+    <h2><span class="n">2</span>Sélecteurs &amp; spécificité</h2>
+    <h3>Sélecteurs fondamentaux</h3>
+    <ul>
+      <li><strong>Balise</strong> : <code>h1 { ... }</code> → toutes les balises <code>&lt;h1&gt;</code>.</li>
+      <li><strong>Classe (.)</strong> : <code>.sommaire { ... }</code> → réutilisable sur plusieurs balises.</li>
+      <li><strong>Identifiant (#)</strong> : <code>#encart { ... }</code> → unique dans la page.</li>
+      <li><strong>Regroupement</strong> : <code>h1, h2, h3 { ... }</code> → même style, séparés par des virgules.</li>
+    </ul>
+
+    <h3>Combinateurs hiérarchiques</h3>
+    <table>
+      <tr><th>Syntaxe</th><th>Cible</th></tr>
+      <tr><td><code>A B</code></td><td>Tout <code>B</code> à l'intérieur de <code>A</code> (descendant).</td></tr>
+      <tr><td><code>A &gt; B</code></td><td>Les <code>B</code> enfants <strong>directs</strong> de <code>A</code>.</td></tr>
+      <tr><td><code>A + B</code></td><td>Le <code>B</code> qui suit immédiatement <code>A</code> (frère adjacent).</td></tr>
+    </table>
+
+    <div class="attn">📊 <strong>Spécificité</strong> (qui gagne si conflit) : <code>balise</code> &lt; <code>.classe</code> &lt; <code>#id</code>.</div>
+
+    <h3>Pseudo-classes <code>:</code></h3>
+    <p>Elles stylent un élément selon son <strong>état</strong> : <code>:hover</code> (survol), <code>:focus</code> (focus clavier),
+    <code>:active</code> (clic), <code>:link</code> / <code>:visited</code> (liens), <code>:first-child</code> / <code>:last-child</code>.</p>
+    <div class="demo">
+      <span class="demo-label">Démo live — passe la souris sur le bouton</span><br>
+      <button class="btn-demo">Survole-moi ! (:hover)</button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="boite" class="css-part">
+    <h2><span class="n">3</span>Valeurs, unités, couleurs &amp; modèle de boîte</h2>
+
+    <h3>Unités</h3>
+    <table>
+      <tr><th>Type</th><th>Unités</th><th>Usage</th></tr>
+      <tr><td>Absolues</td><td><code>px</code>, <code>pt</code>, <code>cm</code></td><td>Précis mais rigide (<code>pt/cm</code> → impression).</td></tr>
+      <tr><td>Relatives ✅</td><td><code>rem</code>, <code>em</code>, <code>%</code>, <code>vw</code>, <code>vh</code></td><td>Indispensables en responsive.</td></tr>
+    </table>
+
+    <h3>Gestion moderne des couleurs</h3>
+    <div class="swatches">
+      <div class="swatch" style="background:navy">nom : navy</div>
+      <div class="swatch" style="background:#0284c7">hex : #0284c7</div>
+      <div class="swatch" style="background:rgb(219,39,119)">rgb(219,39,119)</div>
+      <div class="swatch" style="background:hsl(260,85%,60%)">hsl(260,85%,60%)</div>
+      <div class="swatch" style="background:rgba(5,150,105,.8)">rgba(...,0.8)</div>
+    </div>
+    <p style="margin-top:14px;">Formats : <strong>noms</strong> (<code>navy</code>, <code>teal</code>), <strong>hexadécimal</strong> (<code>#0284c7</code>),
+    <strong>RGB/RGBA</strong> (avec transparence), <strong>HSL</strong> (teinte/saturation/luminosité), <strong>OKLCH</strong> (moderne).</p>
+
+    <h3>Le modèle de boîte (Box Model)</h3>
+    <p>Chaque élément = 4 couches, de l'intérieur vers l'extérieur :
+    <strong>content</strong> → <strong>padding</strong> (marge interne) → <strong>border</strong> (bordure) → <strong>margin</strong> (marge externe).</p>
+    <div class="demo" style="text-align:center;">
+      <span class="demo-label">Démo — les couches d'une boîte</span><br><br>
+      <div class="box-demo">margin
+        <div class="box-border">border + padding
+          <div class="box-content">content</div>
+        </div>
+      </div>
+    </div>
+    <div class="astuce">💡 <strong>Règle essentielle</strong> : <code>box-sizing: border-box;</code> inclut le <code>padding</code>
+    et la <code>border</code> dans la <code>width</code> → la largeur totale reste prévisible.</div>
+
+    <h3>Types d'affichage</h3>
+    <table>
+      <tr><th>Propriété</th><th>Comportement</th></tr>
+      <tr><td><code>display: block</code></td><td>Prend toute la largeur + saut de ligne (<code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>).</td></tr>
+      <tr><td><code>display: inline</code></td><td>Largeur du contenu, reste sur la ligne (<code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>).</td></tr>
+      <tr><td><code>display: inline-block</code></td><td>Hybride : sur la ligne mais dimensions personnalisables.</td></tr>
+    </table>
+  </section>
+
+  <!-- 4 -->
+  <section id="layout" class="css-part">
+    <h2><span class="n">4</span>Mises en page modernes, responsive &amp; variables</h2>
+    <div class="attn">⚠️ <strong>Règle moderne</strong> : la propriété <code>float</code> ne doit plus servir à agencer la structure d'une page.</div>
+
+    <h3>Flexbox — alignement sur 1 dimension</h3>
+    <pre><code><span class="tok-sel">.conteneur</span> {
+  <span class="tok-prop">display</span>: <span class="tok-str">flex</span>;
+  <span class="tok-prop">justify-content</span>: <span class="tok-str">space-between</span>;
+  <span class="tok-prop">gap</span>: <span class="tok-str">12px</span>;
+}</code></pre>
+    <div class="demo">
+      <span class="demo-label">Démo live — Flexbox</span>
+      <div class="flex-demo"><div>1</div><div>2</div><div>3</div></div>
+    </div>
+
+    <h3>Grid — grille sur 2 dimensions</h3>
+    <pre><code><span class="tok-sel">.grille</span> {
+  <span class="tok-prop">display</span>: <span class="tok-str">grid</span>;
+  <span class="tok-prop">grid-template-columns</span>: <span class="tok-str">repeat(3, 1fr)</span>;
+  <span class="tok-prop">gap</span>: <span class="tok-str">12px</span>;
+}</code></pre>
+    <div class="demo">
+      <span class="demo-label">Démo live — Grid (3 colonnes)</span>
+      <div class="grid-demo"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+    </div>
+
+    <h3>Responsive : les media queries</h3>
+    <p>Adaptent le style selon la taille de l'écran :</p>
+    <pre><code><span class="tok-sel">@media</span> (max-width: 768px) {
+  <span class="tok-sel">.conteneur</span> { <span class="tok-prop">flex-direction</span>: <span class="tok-str">column</span>; }
+}</code></pre>
+    <div class="astuce">📱 <strong>Teste-le !</strong> Réduis la largeur de ta fenêtre : les démos Flexbox et Grid
+    passent en colonne. C'est une media query de cette page qui agit.</div>
+
+    <h3>Variables CSS (Custom Properties)</h3>
+    <pre><code><span class="tok-sel">:root</span> {
+  <span class="tok-prop">--couleur-principale</span>: <span class="tok-str">#4f46e5</span>;
+  <span class="tok-prop">--rayon-bordure</span>: <span class="tok-str">6px</span>;
+}
+<span class="tok-sel">.bouton</span> {
+  <span class="tok-prop">background-color</span>: <span class="tok-str">var(--couleur-principale)</span>;
+  <span class="tok-prop">border-radius</span>: <span class="tok-str">var(--rayon-bordure)</span>;
+}</code></pre>
+    <div class="astuce">🧠 <strong>Les piliers du CSS moderne</strong> : toujours <code>box-sizing: border-box</code> ·
+    préférer les unités relatives · exploiter Flexbox &amp; Grid · soigner les contrastes et l'état <code>:focus</code>.</div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <p><strong>Cours — Le Langage HTML &amp; les Feuilles de Style CSS</strong></p>
+  <p>Site de démonstration réalisé en HTML sémantique + CSS externe · MMI</p>
+  <p style="margin-top:8px;font-size:.85rem;">Références : <a href="https://developer.mozilla.org">MDN Web Docs</a> · <a href="https://validator.w3.org">Validateur W3C</a></p>
+</footer>
+
+</body>
+</html>
