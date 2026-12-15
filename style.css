@@ -32,11 +32,13 @@ body{
 }
 
 /* --- En-tête (hero) avec dégradé --- */
+/* clamp() = taille qui s'adapte TOUTE SEULE a l'appareil :
+   clamp(mini, valeur-fluide-selon-l-ecran, maxi) */
 header.hero{
   background:linear-gradient(135deg, var(--indigo) 0%, var(--violet) 55%, var(--rose) 100%);
   color:#fff;
   text-align:center;
-  padding:80px 24px 90px;
+  padding:clamp(48px,10vw,80px) clamp(18px,5vw,24px) clamp(56px,11vw,90px);
   position:relative;
   overflow:hidden;
 }
@@ -45,8 +47,8 @@ header.hero::after{
   background:radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 40%),
              radial-gradient(circle at 80% 70%, rgba(255,255,255,.12), transparent 45%);
 }
-header.hero h1{ font-size:2.8rem; letter-spacing:-1px; position:relative; }
-header.hero p{ font-size:1.15rem; opacity:.92; margin-top:12px; position:relative; }
+header.hero h1{ font-size:clamp(1.9rem,6vw,2.8rem); letter-spacing:-1px; line-height:1.15; position:relative; }
+header.hero p{ font-size:clamp(1rem,3.2vw,1.15rem); opacity:.92; margin-top:12px; position:relative; }
 .badges{ margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
 .badge{ background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3);
   padding:6px 16px; border-radius:30px; font-size:.85rem; font-weight:600; backdrop-filter:blur(4px); }
@@ -67,7 +69,7 @@ nav.menu a{
 nav.menu a:hover{ background:var(--indigo); color:#fff; transform:translateY(-2px); }
 
 /* --- Conteneur central --- */
-main{ max-width:960px; margin:0 auto; padding:30px 20px 100px; }
+main{ max-width:960px; margin:0 auto; padding:clamp(18px,4vw,30px) clamp(12px,4vw,20px) 100px; }
 
 /* --- Cartes de section --- */
 section{
@@ -77,8 +79,8 @@ section{
 section.css-part{ border-top-color:var(--rose); }
 .part-title{
   background:linear-gradient(135deg,var(--encre),var(--ardoise));
-  color:#fff; padding:18px 26px; border-radius:var(--rayon);
-  margin:50px 0 10px; font-size:1.5rem; box-shadow:var(--ombre);
+  color:#fff; padding:18px clamp(16px,4vw,26px); border-radius:var(--rayon);
+  margin:50px 0 10px; font-size:clamp(1.2rem,4.5vw,1.5rem); box-shadow:var(--ombre);
 }
 .part-title.css{ background:linear-gradient(135deg,#831843,var(--rose)); }
 
@@ -96,10 +98,12 @@ strong{ color:var(--encre); }
 
 /* --- Code --- */
 code{ background:#eef2ff; color:var(--indigo); padding:2px 7px; border-radius:6px;
-  font-family:'Consolas','Courier New',monospace; font-size:.88em; font-weight:600; }
+  font-family:'Consolas','Courier New',monospace; font-size:.88em; font-weight:600;
+  overflow-wrap:anywhere; word-break:break-word; }
 pre{ background:var(--encre); color:#e2e8f0; border-radius:var(--rayon); padding:18px 20px;
   overflow-x:auto; margin:14px 0; font-size:.9rem; line-height:1.55; box-shadow:var(--ombre); }
-pre code{ background:none; color:#e2e8f0; padding:0; font-weight:400; }
+pre code{ background:none; color:#e2e8f0; padding:0; font-weight:400;
+  overflow-wrap:normal; word-break:normal; }  /* dans un bloc <pre> on garde le defilement */
 .tok-tag{ color:#7dd3fc; } .tok-attr{ color:#fbbf24; } .tok-str{ color:#86efac; }
 .tok-sel{ color:#f0abfc; } .tok-prop{ color:#7dd3fc; } .tok-com{ color:#64748b; font-style:italic; }
 
@@ -161,11 +165,35 @@ footer.pied{ background:var(--encre); color:#cbd5e1; text-align:center; padding:
 footer.pied strong{ color:#fff; }
 footer.pied a{ color:#a5b4fc; }
 
-/* --- Responsive : media query (adapte sur mobile) --- */
+/* =========================================================
+   RESPONSIVE — le site s'adapte a l'appareil (media queries)
+   On va du plus grand au plus petit ecran.
+   ========================================================= */
+
+/* --- Tablettes (jusqu'a 900px) --- */
+@media (max-width:900px){
+  .grid-demo{ grid-template-columns:repeat(2,1fr); }   /* grille a 2 colonnes */
+  section{ padding:26px 26px; }
+}
+
+/* --- Telephones (jusqu'a 640px) --- */
 @media (max-width:640px){
-  header.hero h1{ font-size:2rem; }
   section{ padding:22px 18px; }
-  .flex-demo{ flex-direction:column; }
-  .grid-demo{ grid-template-columns:1fr; }
-  .layout-row{ flex-direction:column; }
+  nav.menu{ gap:4px; padding:10px 8px; }
+  nav.menu a{ font-size:.82rem; padding:7px 11px; }
+  .flex-demo{ flex-direction:column; }      /* les blocs Flexbox s'empilent */
+  .grid-demo{ grid-template-columns:1fr; }  /* la grille passe sur 1 colonne */
+  .layout-row{ flex-direction:column; }     /* la maquette s'empile */
+  .swatch{ flex:1 1 calc(50% - 6px); }      /* 2 pastilles de couleur par ligne */
+  .form-demo{ max-width:100%; }             /* le formulaire prend toute la largeur */
+  /* les tableaux peuvent defiler horizontalement si trop larges */
+  table{ display:block; overflow-x:auto; white-space:nowrap; }
+  th,td{ padding:9px 11px; }
+}
+
+/* --- Petits telephones (jusqu'a 400px) --- */
+@media (max-width:400px){
+  .badge{ font-size:.78rem; padding:5px 12px; }
+  .swatch{ flex:1 1 100%; }                 /* 1 pastille de couleur par ligne */
+  pre{ font-size:.82rem; padding:14px 14px; }
 }
