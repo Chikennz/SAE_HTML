@@ -1,76 +1,22 @@
-/* 1. Remise à zéro : on enlève les marges par défaut du navigateur */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* 2. Le body devient une grille qui découpe toute la page */
 body {
-  font-family: Helvetica, Arial, sans-serif;
-  min-height: 100vh;
+  margin: 0;
   display: grid;
-  grid-template-columns: 45% 55%;
-  grid-template-rows: 30fr 21fr 27fr 22fr;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 200px 150px 200px 150px;
   grid-template-areas:
-    "header  header"
-    "aside   nav"
-    "aside   article"
-    "footer  footer";
-}
-
-/* 3. On place chaque bloc dans sa zone et on lui donne sa couleur */
-header  { grid-area: header;  background-color: #929292; }
-aside   { grid-area: aside;   background-color: #505050; }
-nav     { grid-area: nav;     background-color: #666666; }
-article { grid-area: article; background-color: #999999; }
-footer  { grid-area: footer;  background-color: #a6a6a6; }
-
-/* 4. Centrer le titre au milieu des blocs */
-header, nav, article, footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* 5. Les titres : gros, gras, noirs */
-h1, h2 {
-  font-size: 2.2rem;
-  font-weight: bold;
-  color: #000000;
-}
-
-/* 6. L'aside : titre en haut à gauche, prénoms centrés en dessous */
-aside {
-  padding: 30px 55px;
-}
-
-aside ul {
-  list-style: none;
+    "header header"
+    "aside  nav"
+    "aside  article"
+    "footer footer";
   text-align: center;
-  margin-top: 100px;
 }
 
-aside li {
-  font-size: 1.6rem;
-  font-weight: bold;
-  margin-bottom: 22px;
-}
+header  { grid-area: header;  background-color: lightgray; }
+aside   { grid-area: aside;   background-color: dimgray; }
+nav     { grid-area: nav;     background-color: gray; }
+article { grid-area: article; background-color: lightgray; }
+footer  { grid-area: footer;  background-color: lightgray; }
 
-/* 7. Bonus : sur téléphone, les blocs passent les uns sous les autres */
-@media (max-width: 600px) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
-      "header"
-      "nav"
-      "aside"
-      "article"
-      "footer";
-  }
-
-  header, nav, article, footer {
-    min-height: 150px;
-  }
+ul {
+  list-style: none;
 }
