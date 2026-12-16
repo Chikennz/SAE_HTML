@@ -1,38 +1,41 @@
-#header {
-  background-color: lightgray;
-  height: 200px;
+#header {                          /* le bloc qui a id="header" */
+  height: 200px;                   /* hauteur du bloc */
+  background-color: lightgray;     /* fond gris clair */
+  text-align: center;              /* texte centré */
+}
+
+#milieu {                          /* le parent du milieu */
+  display: flex;                   /* ses enfants se mettent côte à côte */
+}
+
+#aside {                           /* bloc de gauche */
+  width: 50%;                      /* moitié de la largeur */
+  background-color: dimgray;       /* fond gris foncé */
   text-align: center;
 }
 
-#aside {
-  background-color: dimgray;
-  width: 50%;
-  height: 400px;
-  float: left;
-  text-align: center;
+#droite {                          /* bloc de droite (contient nav + article) */
+  width: 50%;                      /* l'autre moitié */
 }
 
-#nav {
-  background-color: gray;
+#nav {                             /* l'un sous l'autre : pas de flex, juste une hauteur */
   height: 150px;
-  margin-left: 50%;
+  background-color: gray;          /* fond gris */
   text-align: center;
 }
 
 #article {
+  height: 250px;                   /* 150 + 250 = 400px pour la partie du milieu */
   background-color: lightgray;
-  height: 250px;
-  margin-left: 50%;
   text-align: center;
 }
 
-#footer {
-  background-color: lightgray;
+#footer {                          /* bloc du bas */
   height: 150px;
-  clear: both;
+  background-color: lightgray;
   text-align: center;
 }
 
-h1, h2 {
-  margin: 0;
+h1, h2 {                           /* tous les titres */
+  margin: 0;                       /* enlève les trous blancs entre les blocs */
 }

@@ -1,34 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Contrôle</title>
-  <link rel="stylesheet" href="controle.css">
+<!DOCTYPE html>                                  <!-- dit au navigateur : c'est du HTML5 -->
+<html>                                           <!-- début de la page -->
+<head>                                           <!-- infos sur la page (ne s'affichent pas) -->
+  <meta charset="UTF-8">                         <!-- pour que les accents marchent -->
+  <title>Contrôle</title>                        <!-- texte dans l'onglet -->
+  <link rel="stylesheet" href="controle.css">    <!-- relie ce HTML au fichier CSS -->
 </head>
-<body>
+<body>                                           <!-- tout ce qui s'affiche -->
 
-  <header id="header">
-    <h1>Header</h1>
+  <header id="header">                           <!-- bloc du haut, nommé "header" -->
+    <h1>Header</h1>                              <!-- titre principal -->
   </header>
 
-  <aside id="aside">
-    <h2>Aside</h2>
-    <ul>
-      <li>Prénom 1</li>
-      <li>Prénom 2</li>
-      <li>Prénom 3</li>
-    </ul>
-  </aside>
+  <main id="milieu">                             <!-- parent : aside + droite côte à côte -->
 
-  <nav id="nav">
-    <h2>Navigation</h2>
-  </nav>
+    <aside id="aside">                           <!-- bloc de gauche -->
+      <h2>Aside</h2>                             <!-- titre du bloc -->
+      <ul>                                       <!-- début de la liste -->
+        <li>Prénom 1</li>                        <!-- un élément de la liste -->
+        <li>Prénom 2</li>
+        <li>Prénom 3</li>
+      </ul>                                      <!-- fin de la liste -->
+    </aside>
 
-  <article id="article">
-    <h2>Article</h2>
-  </article>
+    <section id="droite">                        <!-- parent : nav + article l'un sous l'autre -->
+      <nav id="nav">                             <!-- bloc navigation -->
+        <h2>Navigation</h2>
+      </nav>
+      <article id="article">                     <!-- bloc article -->
+        <h2>Article</h2>
+      </article>
+    </section>
 
-  <footer id="footer">
+  </main>
+
+  <footer id="footer">                           <!-- bloc du bas -->
     <h2>Footer</h2>
   </footer>
 

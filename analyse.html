@@ -3,120 +3,444 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explication du contrôle</title>
+  <title>Explication du contrôle + le Flex</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; line-height: 1.6; }
-    pre { background: #1e1e1e; color: #eee; padding: 12px; border-radius: 8px; overflow-x: auto; }
-    code { background: #e8e8e8; padding: 1px 5px; border-radius: 4px; }
-    pre code { background: none; padding: 0; }
-    h2 { margin-top: 36px; }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #222; background: #fafafa; }
+    h1 { font-size: 1.6rem; }
+    h2 { margin-top: 44px; border-bottom: 3px solid #4f46e5; padding-bottom: 4px; color: #4f46e5; }
+    h3 { margin-top: 26px; color: #0891b2; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: Consolas, "Courier New", monospace; }
+    p code, li code, td code { background: #eef2ff; color: #4f46e5; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+    .t { color: #7dd3fc; }      /* balises */
+    .a { color: #fbbf24; }      /* attributs */
+    .s { color: #86efac; }      /* valeurs */
+    .c { color: #94a3b8; font-style: italic; }  /* commentaires */
+    .sel { color: #f0abfc; font-weight: bold; } /* sélecteurs */
+    .p { color: #7dd3fc; }      /* propriétés */
+    .demo { background: #eef2ff; border: 1px dashed #7c3aed; border-radius: 10px; padding: 10px; margin: 12px 0 20px; }
+    .demo iframe { width: 100%; border: 1px solid #ccc; background: white; display: block; }
+    .lbl { font-size: .75rem; font-weight: 800; text-transform: uppercase; color: #7c3aed; }
+    .regle { background: #ecfdf5; border-left: 5px solid #059669; padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
+    .attn { background: #fffbeb; border-left: 5px solid #d97706; padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
+    .legende span { display: inline-block; margin-right: 12px; font-size: .85rem; }
+    a.nav { font-weight: bold; margin-right: 14px; }
   </style>
 </head>
 <body>
 
-<p><a href="index.html">← Accueil</a> · <a href="controle.html">Voir le résultat →</a></p>
+<p><a class="nav" href="index.html">← Accueil</a><a class="nav" href="controle.html">Voir le résultat du contrôle →</a></p>
 
-<h1>Explication du contrôle</h1>
+<h1>Explication du contrôle + le Flex</h1>
 
-<h2>1. Le HTML (feuille 1)</h2>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;UTF-8&quot;&gt;
-  &lt;title&gt;Contrôle&lt;/title&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;controle.css&quot;&gt;
-&lt;/head&gt;
-&lt;body&gt;
+<p class="legende"><strong>Couleurs du code :</strong>
+<span style="color:#0284c7">■ balise / propriété</span>
+<span style="color:#d97706">■ attribut</span>
+<span style="color:#16a34a">■ valeur</span>
+<span style="color:#c026d3">■ sélecteur (#id)</span>
+<span style="color:#64748b">■ commentaire</span></p>
 
-  &lt;header id=&quot;header&quot;&gt;
-    &lt;h1&gt;Header&lt;/h1&gt;
-  &lt;/header&gt;
+<p>Les <strong>commentaires</strong> expliquent chaque ligne. Sur ta copie, tu n'as pas besoin de les écrire :
+en HTML ils s'écrivent <code>&lt;!-- ... --&gt;</code> et en CSS <code>/* ... */</code>.</p>
 
-  &lt;aside id=&quot;aside&quot;&gt;
-    &lt;h2&gt;Aside&lt;/h2&gt;
-    &lt;ul&gt;
-      &lt;li&gt;Prénom 1&lt;/li&gt;
-      &lt;li&gt;Prénom 2&lt;/li&gt;
-      &lt;li&gt;Prénom 3&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/aside&gt;
+<!-- ===================================== -->
+<h2>1. Le Flex : le concept</h2>
 
-  &lt;nav id=&quot;nav&quot;&gt;
-    &lt;h2&gt;Navigation&lt;/h2&gt;
-  &lt;/nav&gt;
+<div class="regle"><strong>Une seule idée :</strong> tu mets <code>display: flex;</code> sur un <strong>parent</strong>,
+et ses <strong>enfants</strong> (les balises qui sont directement dedans) se mettent <strong>côte à côte</strong>.<br>
+Sans flex, les blocs se mettent <strong>l'un sous l'autre</strong> (c'est l'affichage normal).</div>
 
-  &lt;article id=&quot;article&quot;&gt;
-    &lt;h2&gt;Article&lt;/h2&gt;
-  &lt;/article&gt;
+<h3>La méthode (toujours la même)</h3>
+<ol>
+  <li>Regarde le dessin : quels blocs sont <strong>côte à côte</strong> ?</li>
+  <li>Mets-les <strong>dans une même balise parent</strong>.</li>
+  <li>Sur le parent : <code>display: flex;</code></li>
+  <li>Sur chaque enfant : une <code>width</code>. Le total doit faire <strong>100%</strong>.</li>
+</ol>
 
-  &lt;footer id=&quot;footer&quot;&gt;
-    &lt;h2&gt;Footer&lt;/h2&gt;
-  &lt;/footer&gt;
+<h3>Les 2 cas à reconnaître</h3>
+<table style="border-collapse:collapse;width:100%">
+  <tr style="background:#0f172a;color:#fff"><th style="padding:8px">Sur le dessin</th><th style="padding:8px">Ce que tu fais</th></tr>
+  <tr><td style="padding:8px;border:1px solid #ccc">Blocs <strong>côte à côte</strong> ▯▯</td><td style="padding:8px;border:1px solid #ccc">Parent en <code>display: flex</code> + <code>width</code> sur les enfants</td></tr>
+  <tr><td style="padding:8px;border:1px solid #ccc">Blocs <strong>l'un sous l'autre</strong> ▭<br>▭</td><td style="padding:8px;border:1px solid #ccc">Rien de spécial, juste une <code>height</code> sur chacun (la largeur se fait toute seule)</td></tr>
+</table>
 
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<ul>
-  <li><code>&lt;link rel="stylesheet" href="controle.css"&gt;</code> : relie le HTML au CSS.</li>
-  <li>Chaque zone a sa balise, et un <code>id</code> pour lui donner un nom : <code>&lt;header id="header"&gt;</code>.</li>
-  <li>Les prénoms : une liste <code>&lt;ul&gt;</code> avec un <code>&lt;li&gt;</code> par prénom.</li>
-</ul>
+<h3>Exemple 1 : un header partagé en 4</h3>
+<pre><code><span class="t">&lt;</span><span class="t">header</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"header"</span><span class="t">&gt;</span>              <span class="c">&lt;!-- le parent --&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case1"</span><span class="t">&gt;</span>1<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- enfant 1 --&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case2"</span><span class="t">&gt;</span>2<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- enfant 2 --&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case3"</span><span class="t">&gt;</span>3<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- enfant 3 --&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case4"</span><span class="t">&gt;</span>4<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- enfant 4 --&gt;</span>
+<span class="t">&lt;/</span><span class="t">header</span><span class="t">&gt;</span></code></pre>
+<pre><code><span class="sel">#header </span>{                        <span class="c">/* le parent */</span>
+  <span class="p">display</span>: <span class="s">flex</span>;                 <span class="c">/* les enfants se mettent côte à côte */</span>
+  <span class="p">height</span>: <span class="s">200px</span>;                 <span class="c">/* hauteur du bandeau */</span>
+}
 
-<h2>2. Le CSS (feuille 2)</h2>
-<pre><code>#header {
+<span class="sel">#case1 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;                    <span class="c">/* 100% / 4 cases = 25% */</span>
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+}
+
+<span class="sel">#case2 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">gray</span>;
+}
+
+<span class="sel">#case3 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">dimgray</span>;
+}
+
+<span class="sel">#case4 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">darkgray</span>;
+}</code></pre>
+<div class="demo"><span class="lbl">Résultat :</span><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;body{margin:0;font-family:sans-serif;font-weight:bold;text-align:center}#header {                        
+  display: flex;                 
+  height: 200px;                 
+}
+
+#case1 {
+  width: 25%;                    
   background-color: lightgray;
+}
+
+#case2 {
+  width: 25%;
+  background-color: gray;
+}
+
+#case3 {
+  width: 25%;
+  background-color: dimgray;
+}
+
+#case4 {
+  width: 25%;
+  background-color: darkgray;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header id=&quot;header&quot;&gt;
+  &lt;section id=&quot;case1&quot;&gt;1&lt;/section&gt;
+  &lt;section id=&quot;case2&quot;&gt;2&lt;/section&gt;
+  &lt;section id=&quot;case3&quot;&gt;3&lt;/section&gt;
+  &lt;section id=&quot;case4&quot;&gt;4&lt;/section&gt;
+&lt;/header&gt;&lt;/body&gt;&lt;/html&gt;" style="height:210px"></iframe></div>
+
+<h3>Exemple 2 : la case 4 coupée en deux, l'un SOUS l'autre</h3>
+<p>La case 4 devient un parent. Ses deux enfants sont l'un sous l'autre → <strong>pas de flex</strong>, juste une hauteur
+(la moitié de 200px = 100px). Pas de <code>width</code> : ils prennent toute la case 4 tout seuls.</p>
+<pre><code><span class="t">&lt;</span><span class="t">header</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"header"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case1"</span><span class="t">&gt;</span>1<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case2"</span><span class="t">&gt;</span>2<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case3"</span><span class="t">&gt;</span>3<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case4"</span><span class="t">&gt;</span>               <span class="c">&lt;!-- case 4 devient un parent --&gt;</span>
+    <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"haut"</span><span class="t">&gt;</span>4a<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- en haut --&gt;</span>
+    <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"bas"</span><span class="t">&gt;</span>4b<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>   <span class="c">&lt;!-- en dessous --&gt;</span>
+  <span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="t">header</span><span class="t">&gt;</span></code></pre>
+<pre><code><span class="sel">#header </span>{
+  <span class="p">display</span>: <span class="s">flex</span>;                 <span class="c">/* 4 cases côte à côte */</span>
+  <span class="p">height</span>: <span class="s">200px</span>;
+}
+
+<span class="sel">#case1 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+}
+
+<span class="sel">#case2 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">gray</span>;
+}
+
+<span class="sel">#case3 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">dimgray</span>;
+}
+
+<span class="sel">#case4 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;                    <span class="c">/* PAS de flex : ses enfants restent l'un sous l'autre */</span>
+}
+
+<span class="sel">#haut </span>{
+  <span class="p">height</span>: <span class="s">100px</span>;                 <span class="c">/* moitié de 200px */</span>
+  <span class="p">background-color</span>: <span class="s">silver</span>;      <span class="c">/* pas de width : il prend toute la case 4 */</span>
+}
+
+<span class="sel">#bas </span>{
+  <span class="p">height</span>: <span class="s">100px</span>;
+  <span class="p">background-color</span>: <span class="s">white</span>;
+}</code></pre>
+<div class="demo"><span class="lbl">Résultat :</span><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;body{margin:0;font-family:sans-serif;font-weight:bold;text-align:center}#header {
+  display: flex;                 
   height: 200px;
-  text-align: center;
+}
+
+#case1 {
+  width: 25%;
+  background-color: lightgray;
+}
+
+#case2 {
+  width: 25%;
+  background-color: gray;
+}
+
+#case3 {
+  width: 25%;
+  background-color: dimgray;
+}
+
+#case4 {
+  width: 25%;                    
+}
+
+#haut {
+  height: 100px;                 
+  background-color: silver;      
+}
+
+#bas {
+  height: 100px;
+  background-color: white;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header id=&quot;header&quot;&gt;
+  &lt;section id=&quot;case1&quot;&gt;1&lt;/section&gt;
+  &lt;section id=&quot;case2&quot;&gt;2&lt;/section&gt;
+  &lt;section id=&quot;case3&quot;&gt;3&lt;/section&gt;
+  &lt;section id=&quot;case4&quot;&gt;
+    &lt;section id=&quot;haut&quot;&gt;4a&lt;/section&gt;
+    &lt;section id=&quot;bas&quot;&gt;4b&lt;/section&gt;
+  &lt;/section&gt;
+&lt;/header&gt;&lt;/body&gt;&lt;/html&gt;" style="height:210px"></iframe></div>
+
+<h3>Exemple 3 : la case 4 coupée en deux, CÔTE À CÔTE</h3>
+<p>Cette fois les deux sont côte à côte → on met <code>display: flex</code> sur la case 4, et <code>width: 50%</code> sur chaque moitié.</p>
+<pre><code><span class="t">&lt;</span><span class="t">header</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"header"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case1"</span><span class="t">&gt;</span>1<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case2"</span><span class="t">&gt;</span>2<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case3"</span><span class="t">&gt;</span>3<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"case4"</span><span class="t">&gt;</span>               <span class="c">&lt;!-- case 4 devient un parent --&gt;</span>
+    <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"gauche"</span><span class="t">&gt;</span>4a<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span> <span class="c">&lt;!-- à gauche --&gt;</span>
+    <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"droite"</span><span class="t">&gt;</span>4b<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span> <span class="c">&lt;!-- à droite --&gt;</span>
+  <span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="t">header</span><span class="t">&gt;</span></code></pre>
+<pre><code><span class="sel">#header </span>{
+  <span class="p">display</span>: <span class="s">flex</span>;                 <span class="c">/* 4 cases côte à côte */</span>
+  <span class="p">height</span>: <span class="s">200px</span>;
+}
+
+<span class="sel">#case1 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+}
+
+<span class="sel">#case2 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">gray</span>;
+}
+
+<span class="sel">#case3 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">background-color</span>: <span class="s">dimgray</span>;
+}
+
+<span class="sel">#case4 </span>{
+  <span class="p">width</span>: <span class="s">25%</span>;
+  <span class="p">display</span>: <span class="s">flex</span>;                 <span class="c">/* AVEC flex : ses enfants passent côte à côte */</span>
+}
+
+<span class="sel">#gauche </span>{
+  <span class="p">width</span>: <span class="s">50%</span>;                    <span class="c">/* moitié de la case 4 */</span>
+  <span class="p">background-color</span>: <span class="s">silver</span>;
+}
+
+<span class="sel">#droite </span>{
+  <span class="p">width</span>: <span class="s">50%</span>;                    <span class="c">/* l'autre moitié */</span>
+  <span class="p">background-color</span>: <span class="s">white</span>;
+}</code></pre>
+<div class="demo"><span class="lbl">Résultat :</span><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;body{margin:0;font-family:sans-serif;font-weight:bold;text-align:center}#header {
+  display: flex;                 
+  height: 200px;
+}
+
+#case1 {
+  width: 25%;
+  background-color: lightgray;
+}
+
+#case2 {
+  width: 25%;
+  background-color: gray;
+}
+
+#case3 {
+  width: 25%;
+  background-color: dimgray;
+}
+
+#case4 {
+  width: 25%;
+  display: flex;                 
+}
+
+#gauche {
+  width: 50%;                    
+  background-color: silver;
+}
+
+#droite {
+  width: 50%;                    
+  background-color: white;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header id=&quot;header&quot;&gt;
+  &lt;section id=&quot;case1&quot;&gt;1&lt;/section&gt;
+  &lt;section id=&quot;case2&quot;&gt;2&lt;/section&gt;
+  &lt;section id=&quot;case3&quot;&gt;3&lt;/section&gt;
+  &lt;section id=&quot;case4&quot;&gt;
+    &lt;section id=&quot;gauche&quot;&gt;4a&lt;/section&gt;
+    &lt;section id=&quot;droite&quot;&gt;4b&lt;/section&gt;
+  &lt;/section&gt;
+&lt;/header&gt;&lt;/body&gt;&lt;/html&gt;" style="height:210px"></iframe></div>
+
+<h3>Exemple 4 : inverser gauche et droite</h3>
+<p>Avec le flex, l'ordre dans le HTML = l'ordre à l'écran (de gauche à droite). Pour inverser, <strong>tu changes juste l'ordre dans le HTML</strong>, le CSS ne bouge pas.</p>
+<pre><code><span class="t">&lt;</span><span class="t">main</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"milieu"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"droite"</span><span class="t">&gt;</span>Nav + Article<span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>  <span class="c">&lt;!-- écrit EN PREMIER = à gauche --&gt;</span>
+  <span class="t">&lt;</span><span class="t">aside</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"aside"</span><span class="t">&gt;</span>Aside<span class="t">&lt;/</span><span class="t">aside</span><span class="t">&gt;</span>               <span class="c">&lt;!-- écrit EN DEUXIÈME = à droite --&gt;</span>
+<span class="t">&lt;/</span><span class="t">main</span><span class="t">&gt;</span></code></pre>
+<pre><code><span class="sel">#milieu </span>{
+  <span class="p">display</span>: <span class="s">flex</span>;
+  <span class="p">height</span>: <span class="s">200px</span>;
+}
+
+<span class="sel">#droite </span>{
+  <span class="p">width</span>: <span class="s">50%</span>;
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+}
+
+<span class="sel">#aside </span>{
+  <span class="p">width</span>: <span class="s">50%</span>;
+  <span class="p">background-color</span>: <span class="s">dimgray</span>;
+}</code></pre>
+<div class="demo"><span class="lbl">Résultat :</span><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;body{margin:0;font-family:sans-serif;font-weight:bold;text-align:center}#milieu {
+  display: flex;
+  height: 200px;
+}
+
+#droite {
+  width: 50%;
+  background-color: lightgray;
 }
 
 #aside {
-  background-color: dimgray;
   width: 50%;
-  height: 400px;
-  float: left;
-  text-align: center;
+  background-color: dimgray;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main id=&quot;milieu&quot;&gt;
+  &lt;section id=&quot;droite&quot;&gt;Nav + Article&lt;/section&gt;
+  &lt;aside id=&quot;aside&quot;&gt;Aside&lt;/aside&gt;
+&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;" style="height:210px"></iframe></div>
+
+<div class="attn"><strong>Piège :</strong> <code>display: flex</code> agit seulement sur les <strong>enfants directs</strong>.
+Dans l'exemple 2, le flex du header place les 4 cases, mais il ne touche pas à « haut » et « bas » qui sont dans la case 4.</div>
+
+<!-- ===================================== -->
+<h2>2. Le contrôle : le HTML (feuille 1)</h2>
+
+<p><strong>Comment on découpe le dessin :</strong></p>
+<ul>
+  <li>Header, puis le milieu, puis footer : <strong>l'un sous l'autre</strong> → normal.</li>
+  <li>Au milieu, aside et la partie droite sont <strong>côte à côte</strong> → on les met dans <code>&lt;main id="milieu"&gt;</code> avec flex.</li>
+  <li>À droite, nav et article sont <strong>l'un sous l'autre</strong> → on les met dans <code>&lt;section id="droite"&gt;</code>, sans flex.</li>
+</ul>
+<pre><code><span class="t">&lt;</span><span class="t">!DOCTYPE</span><span class="t"> </span><span class="a">html</span><span class="t">&gt;</span>                                  <span class="c">&lt;!-- dit au navigateur : c'est du HTML5 --&gt;</span>
+<span class="t">&lt;</span><span class="t">html</span><span class="t">&gt;</span>                                           <span class="c">&lt;!-- début de la page --&gt;</span>
+<span class="t">&lt;</span><span class="t">head</span><span class="t">&gt;</span>                                           <span class="c">&lt;!-- infos sur la page (ne s'affichent pas) --&gt;</span>
+  <span class="t">&lt;</span><span class="t">meta</span><span class="t"> </span><span class="a">charset</span><span class="t">=</span><span class="s">"UTF-8"</span><span class="t">&gt;</span>                         <span class="c">&lt;!-- pour que les accents marchent --&gt;</span>
+  <span class="t">&lt;</span><span class="t">title</span><span class="t">&gt;</span>Contrôle<span class="t">&lt;/</span><span class="t">title</span><span class="t">&gt;</span>                        <span class="c">&lt;!-- texte dans l'onglet --&gt;</span>
+  <span class="t">&lt;</span><span class="t">link</span><span class="t"> </span><span class="a">rel</span><span class="t">=</span><span class="s">"stylesheet"</span><span class="t"> </span><span class="a">href</span><span class="t">=</span><span class="s">"controle.css"</span><span class="t">&gt;</span>    <span class="c">&lt;!-- relie ce HTML au fichier CSS --&gt;</span>
+<span class="t">&lt;/</span><span class="t">head</span><span class="t">&gt;</span>
+<span class="t">&lt;</span><span class="t">body</span><span class="t">&gt;</span>                                           <span class="c">&lt;!-- tout ce qui s'affiche --&gt;</span>
+
+  <span class="t">&lt;</span><span class="t">header</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"header"</span><span class="t">&gt;</span>                           <span class="c">&lt;!-- bloc du haut, nommé "header" --&gt;</span>
+    <span class="t">&lt;</span><span class="t">h</span><span class="t">1&gt;</span>Header<span class="t">&lt;/</span><span class="t">h</span><span class="t">1&gt;</span>                              <span class="c">&lt;!-- titre principal --&gt;</span>
+  <span class="t">&lt;/</span><span class="t">header</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;</span><span class="t">main</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"milieu"</span><span class="t">&gt;</span>                             <span class="c">&lt;!-- parent : aside + droite côte à côte --&gt;</span>
+
+    <span class="t">&lt;</span><span class="t">aside</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"aside"</span><span class="t">&gt;</span>                           <span class="c">&lt;!-- bloc de gauche --&gt;</span>
+      <span class="t">&lt;</span><span class="t">h</span><span class="t">2&gt;</span>Aside<span class="t">&lt;/</span><span class="t">h</span><span class="t">2&gt;</span>                             <span class="c">&lt;!-- titre du bloc --&gt;</span>
+      <span class="t">&lt;</span><span class="t">ul</span><span class="t">&gt;</span>                                       <span class="c">&lt;!-- début de la liste --&gt;</span>
+        <span class="t">&lt;</span><span class="t">li</span><span class="t">&gt;</span>Prénom 1<span class="t">&lt;/</span><span class="t">li</span><span class="t">&gt;</span>                        <span class="c">&lt;!-- un élément de la liste --&gt;</span>
+        <span class="t">&lt;</span><span class="t">li</span><span class="t">&gt;</span>Prénom 2<span class="t">&lt;/</span><span class="t">li</span><span class="t">&gt;</span>
+        <span class="t">&lt;</span><span class="t">li</span><span class="t">&gt;</span>Prénom 3<span class="t">&lt;/</span><span class="t">li</span><span class="t">&gt;</span>
+      <span class="t">&lt;/</span><span class="t">ul</span><span class="t">&gt;</span>                                      <span class="c">&lt;!-- fin de la liste --&gt;</span>
+    <span class="t">&lt;/</span><span class="t">aside</span><span class="t">&gt;</span>
+
+    <span class="t">&lt;</span><span class="t">section</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"droite"</span><span class="t">&gt;</span>                        <span class="c">&lt;!-- parent : nav + article l'un sous l'autre --&gt;</span>
+      <span class="t">&lt;</span><span class="t">nav</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"nav"</span><span class="t">&gt;</span>                             <span class="c">&lt;!-- bloc navigation --&gt;</span>
+        <span class="t">&lt;</span><span class="t">h</span><span class="t">2&gt;</span>Navigation<span class="t">&lt;/</span><span class="t">h</span><span class="t">2&gt;</span>
+      <span class="t">&lt;/</span><span class="t">nav</span><span class="t">&gt;</span>
+      <span class="t">&lt;</span><span class="t">article</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"article"</span><span class="t">&gt;</span>                     <span class="c">&lt;!-- bloc article --&gt;</span>
+        <span class="t">&lt;</span><span class="t">h</span><span class="t">2&gt;</span>Article<span class="t">&lt;/</span><span class="t">h</span><span class="t">2&gt;</span>
+      <span class="t">&lt;/</span><span class="t">article</span><span class="t">&gt;</span>
+    <span class="t">&lt;/</span><span class="t">section</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;/</span><span class="t">main</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;</span><span class="t">footer</span><span class="t"> </span><span class="a">id</span><span class="t">=</span><span class="s">"footer"</span><span class="t">&gt;</span>                           <span class="c">&lt;!-- bloc du bas --&gt;</span>
+    <span class="t">&lt;</span><span class="t">h</span><span class="t">2&gt;</span>Footer<span class="t">&lt;/</span><span class="t">h</span><span class="t">2&gt;</span>
+  <span class="t">&lt;/</span><span class="t">footer</span><span class="t">&gt;</span>
+
+<span class="t">&lt;/</span><span class="t">body</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="t">html</span><span class="t">&gt;</span></code></pre>
+
+<!-- ===================================== -->
+<h2>3. Le contrôle : le CSS (feuille 2)</h2>
+<pre><code><span class="sel">#header </span>{                          <span class="c">/* le bloc qui a id="header" */</span>
+  <span class="p">height</span>: <span class="s">200px</span>;                   <span class="c">/* hauteur du bloc */</span>
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;     <span class="c">/* fond gris clair */</span>
+  <span class="p">text-align</span>: <span class="s">center</span>;              <span class="c">/* texte centré */</span>
 }
 
-#nav {
-  background-color: gray;
-  height: 150px;
-  margin-left: 50%;
-  text-align: center;
+<span class="sel">#milieu </span>{                          <span class="c">/* le parent du milieu */</span>
+  <span class="p">display</span>: <span class="s">flex</span>;                   <span class="c">/* ses enfants se mettent côte à côte */</span>
 }
 
-#article {
-  background-color: lightgray;
-  height: 250px;
-  margin-left: 50%;
-  text-align: center;
+<span class="sel">#aside </span>{                           <span class="c">/* bloc de gauche */</span>
+  <span class="p">width</span>: <span class="s">50%</span>;                      <span class="c">/* moitié de la largeur */</span>
+  <span class="p">background-color</span>: <span class="s">dimgray</span>;       <span class="c">/* fond gris foncé */</span>
+  <span class="p">text-align</span>: <span class="s">center</span>;
 }
 
-#footer {
-  background-color: lightgray;
-  height: 150px;
-  clear: both;
-  text-align: center;
+<span class="sel">#droite </span>{                          <span class="c">/* bloc de droite (contient nav + article) */</span>
+  <span class="p">width</span>: <span class="s">50%</span>;                      <span class="c">/* l'autre moitié */</span>
 }
 
-h1, h2 {
-  margin: 0;
+<span class="sel">#nav </span>{                             <span class="c">/* l'un sous l'autre : pas de flex, juste une hauteur */</span>
+  <span class="p">height</span>: <span class="s">150px</span>;
+  <span class="p">background-color</span>: <span class="s">gray</span>;          <span class="c">/* fond gris */</span>
+  <span class="p">text-align</span>: <span class="s">center</span>;
+}
+
+<span class="sel">#article </span>{
+  <span class="p">height</span>: <span class="s">250px</span>;                   <span class="c">/* 150 + 250 = 400px pour la partie du milieu */</span>
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+  <span class="p">text-align</span>: <span class="s">center</span>;
+}
+
+<span class="sel">#footer </span>{                          <span class="c">/* bloc du bas */</span>
+  <span class="p">height</span>: <span class="s">150px</span>;
+  <span class="p">background-color</span>: <span class="s">lightgray</span>;
+  <span class="p">text-align</span>: <span class="s">center</span>;
+}
+
+<span class="sel">h1, h2 </span>{                           <span class="c">/* tous les titres */</span>
+  <span class="p">margin</span>: <span class="s">0</span>;                       <span class="c">/* enlève les trous blancs entre les blocs */</span>
 }</code></pre>
 
-<h2>3. Comment ça marche</h2>
-<ul>
-  <li><code>#header</code> : le <strong>#</strong> veut dire « l'élément qui a <code>id="header"</code> ». Chaque zone a sa propre règle.</li>
-  <li><code>background-color</code> : la couleur de fond (<code>lightgray</code> = gris clair, <code>gray</code> = gris, <code>dimgray</code> = gris foncé).</li>
-  <li><code>height</code> : la hauteur du bloc. <code>width: 50%</code> : la moitié de la largeur.</li>
-  <li><code>text-align: center</code> : centre le texte.</li>
-</ul>
+<div class="regle"><strong>Couleurs à connaître :</strong> <code>lightgray</code> (gris clair), <code>gray</code> (gris),
+<code>dimgray</code> (gris foncé), <code>silver</code>, <code>white</code>, <code>black</code>.</div>
 
-<h2>4. Le seul passage à bien comprendre : aside à gauche</h2>
-<ul>
-  <li><code>#aside</code> a <code>float: left</code> : il se colle à <strong>gauche</strong> et laisse la place à droite.</li>
-  <li><code>#nav</code> et <code>#article</code> ont <code>margin-left: 50%</code> : on les <strong>pousse à droite</strong>, à côté de l'aside.</li>
-  <li>Hauteurs : aside fait <strong>400px</strong> = nav <strong>150px</strong> + article <strong>250px</strong>. Comme ça ils finissent au même niveau.</li>
-  <li><code>#footer</code> a <code>clear: both</code> : il se met <strong>en dessous</strong> de l'aside, sur toute la largeur.</li>
-  <li><code>h1, h2 { margin: 0; }</code> : enlève l'espace blanc que le navigateur ajoute autour des titres (sinon il y a des trous entre les blocs).</li>
-</ul>
+<p><a class="nav" href="controle.html">Voir le résultat du contrôle →</a></p>
 
 </body>
 </html>
