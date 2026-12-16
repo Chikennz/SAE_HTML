@@ -1,22 +1,38 @@
-body {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 200px 150px 200px 150px;
-  grid-template-areas:
-    "header header"
-    "aside  nav"
-    "aside  article"
-    "footer footer";
+#header {
+  background-color: lightgray;
+  height: 200px;
   text-align: center;
 }
 
-header  { grid-area: header;  background-color: lightgray; }
-aside   { grid-area: aside;   background-color: dimgray; }
-nav     { grid-area: nav;     background-color: gray; }
-article { grid-area: article; background-color: lightgray; }
-footer  { grid-area: footer;  background-color: lightgray; }
+#aside {
+  background-color: dimgray;
+  width: 50%;
+  height: 400px;
+  float: left;
+  text-align: center;
+}
 
-ul {
-  list-style: none;
+#nav {
+  background-color: gray;
+  height: 150px;
+  margin-left: 50%;
+  text-align: center;
+}
+
+#article {
+  background-color: lightgray;
+  height: 250px;
+  margin-left: 50%;
+  text-align: center;
+}
+
+#footer {
+  background-color: lightgray;
+  height: 150px;
+  clear: both;
+  text-align: center;
+}
+
+h1, h2 {
+  margin: 0;
 }

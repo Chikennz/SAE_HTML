@@ -17,20 +17,22 @@
 <p><a href="index.html">← Accueil</a> · <a href="controle.html">Voir le résultat →</a></p>
 
 <h1>Explication du contrôle</h1>
-<p>Une feuille pour le HTML, une feuille pour le CSS.</p>
 
-<h2>1. Le HTML</h2>
+<h2>1. Le HTML (feuille 1)</h2>
 <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
   &lt;title&gt;Contrôle&lt;/title&gt;
-  &lt;link rel="stylesheet" href="controle.css"&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;controle.css&quot;&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;header&gt; &lt;h1&gt;Header&lt;/h1&gt; &lt;/header&gt;
 
-  &lt;aside&gt;
+  &lt;header id=&quot;header&quot;&gt;
+    &lt;h1&gt;Header&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;aside id=&quot;aside&quot;&gt;
     &lt;h2&gt;Aside&lt;/h2&gt;
     &lt;ul&gt;
       &lt;li&gt;Prénom 1&lt;/li&gt;
@@ -39,70 +41,82 @@
     &lt;/ul&gt;
   &lt;/aside&gt;
 
-  &lt;nav&gt; &lt;h2&gt;Navigation&lt;/h2&gt; &lt;/nav&gt;
-  &lt;article&gt; &lt;h2&gt;Article&lt;/h2&gt; &lt;/article&gt;
-  &lt;footer&gt; &lt;h2&gt;Footer&lt;/h2&gt; &lt;/footer&gt;
+  &lt;nav id=&quot;nav&quot;&gt;
+    &lt;h2&gt;Navigation&lt;/h2&gt;
+  &lt;/nav&gt;
+
+  &lt;article id=&quot;article&quot;&gt;
+    &lt;h2&gt;Article&lt;/h2&gt;
+  &lt;/article&gt;
+
+  &lt;footer id=&quot;footer&quot;&gt;
+    &lt;h2&gt;Footer&lt;/h2&gt;
+  &lt;/footer&gt;
+
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-
-<p><strong>Les 3 choses à comprendre :</strong></p>
 <ul>
-  <li><code>&lt;link rel="stylesheet" href="controle.css"&gt;</code> : c'est la ligne qui <strong>relie le HTML au CSS</strong>. Sans elle, le CSS ne sert à rien.</li>
-  <li>Chaque zone du dessin a <strong>sa balise du même nom</strong> : <code>header</code>, <code>aside</code>, <code>nav</code>, <code>article</code>, <code>footer</code>.</li>
-  <li>Les prénoms sont une liste : <code>&lt;ul&gt;</code> (la liste) et un <code>&lt;li&gt;</code> par prénom.</li>
+  <li><code>&lt;link rel="stylesheet" href="controle.css"&gt;</code> : relie le HTML au CSS.</li>
+  <li>Chaque zone a sa balise, et un <code>id</code> pour lui donner un nom : <code>&lt;header id="header"&gt;</code>.</li>
+  <li>Les prénoms : une liste <code>&lt;ul&gt;</code> avec un <code>&lt;li&gt;</code> par prénom.</li>
 </ul>
 
-<h2>2. Le CSS</h2>
-<pre><code>body {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 200px 150px 200px 150px;
-  grid-template-areas:
-    "header header"
-    "aside  nav"
-    "aside  article"
-    "footer footer";
+<h2>2. Le CSS (feuille 2)</h2>
+<pre><code>#header {
+  background-color: lightgray;
+  height: 200px;
   text-align: center;
 }
 
-header  { grid-area: header;  background-color: lightgray; }
-aside   { grid-area: aside;   background-color: dimgray; }
-nav     { grid-area: nav;     background-color: gray; }
-article { grid-area: article; background-color: lightgray; }
-footer  { grid-area: footer;  background-color: lightgray; }
+#aside {
+  background-color: dimgray;
+  width: 50%;
+  height: 400px;
+  float: left;
+  text-align: center;
+}
 
-ul { list-style: none; }</code></pre>
+#nav {
+  background-color: gray;
+  height: 150px;
+  margin-left: 50%;
+  text-align: center;
+}
 
-<h2>3. La grille, expliquée simplement</h2>
-<p>On regarde le dessin et on le découpe en <strong>2 colonnes</strong> et <strong>4 lignes</strong> :</p>
-<pre><code>"header header"    ← ligne 1 : le header prend les 2 colonnes
-"aside  nav"       ← ligne 2 : aside à gauche, nav à droite
-"aside  article"   ← ligne 3 : aside encore à gauche, article à droite
-"footer footer"    ← ligne 4 : le footer prend les 2 colonnes</code></pre>
+#article {
+  background-color: lightgray;
+  height: 250px;
+  margin-left: 50%;
+  text-align: center;
+}
 
+#footer {
+  background-color: lightgray;
+  height: 150px;
+  clear: both;
+  text-align: center;
+}
+
+h1, h2 {
+  margin: 0;
+}</code></pre>
+
+<h2>3. Comment ça marche</h2>
 <ul>
-  <li><code>display: grid;</code> → « le body devient une grille ».</li>
-  <li><code>grid-template-columns: 1fr 1fr;</code> → 2 colonnes de même largeur.</li>
-  <li><code>grid-template-rows: 200px 150px 200px 150px;</code> → la hauteur des 4 lignes.</li>
-  <li><code>grid-template-areas</code> → on <strong>dessine</strong> la page avec les noms. Un nom écrit 2 fois côte à côte = il prend toute la largeur. Un nom écrit sur 2 lignes = il prend 2 lignes de haut.</li>
-  <li><code>grid-area: header;</code> → on dit « cette balise va dans la case qui s'appelle header ».</li>
+  <li><code>#header</code> : le <strong>#</strong> veut dire « l'élément qui a <code>id="header"</code> ». Chaque zone a sa propre règle.</li>
+  <li><code>background-color</code> : la couleur de fond (<code>lightgray</code> = gris clair, <code>gray</code> = gris, <code>dimgray</code> = gris foncé).</li>
+  <li><code>height</code> : la hauteur du bloc. <code>width: 50%</code> : la moitié de la largeur.</li>
+  <li><code>text-align: center</code> : centre le texte.</li>
 </ul>
 
-<h2>4. Le reste</h2>
+<h2>4. Le seul passage à bien comprendre : aside à gauche</h2>
 <ul>
-  <li><code>margin: 0;</code> → enlève le bord blanc autour de la page.</li>
-  <li><code>background-color</code> → la couleur de fond. On écrit le nom en anglais : <code>lightgray</code> (gris clair), <code>gray</code> (gris), <code>dimgray</code> (gris foncé).</li>
-  <li><code>text-align: center;</code> → centre le texte.</li>
-  <li><code>list-style: none;</code> → enlève les points devant les prénoms.</li>
+  <li><code>#aside</code> a <code>float: left</code> : il se colle à <strong>gauche</strong> et laisse la place à droite.</li>
+  <li><code>#nav</code> et <code>#article</code> ont <code>margin-left: 50%</code> : on les <strong>pousse à droite</strong>, à côté de l'aside.</li>
+  <li>Hauteurs : aside fait <strong>400px</strong> = nav <strong>150px</strong> + article <strong>250px</strong>. Comme ça ils finissent au même niveau.</li>
+  <li><code>#footer</code> a <code>clear: both</code> : il se met <strong>en dessous</strong> de l'aside, sur toute la largeur.</li>
+  <li><code>h1, h2 { margin: 0; }</code> : enlève l'espace blanc que le navigateur ajoute autour des titres (sinon il y a des trous entre les blocs).</li>
 </ul>
-
-<h2>À retenir pour le jour J</h2>
-<ol>
-  <li>HTML : la ligne <code>&lt;link&gt;</code> + les 5 balises + la liste.</li>
-  <li>CSS : <code>display: grid</code> → colonnes → lignes → areas.</li>
-  <li>Puis <code>grid-area</code> + une couleur pour chaque balise.</li>
-</ol>
 
 </body>
 </html>
