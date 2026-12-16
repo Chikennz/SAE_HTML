@@ -5,5 +5,7 @@ Site réalisé en HTML sémantique + CSS externe (cours MMI : HTML & CSS).
 ## Pages
 - `index.html` — cours HTML/CSS avec démos visuelles
 - `style.css` — la feuille de style partagée
+- `controle.html` + `controle.css` — réponse du contrôle (maquette Header / Aside / Navigation / Article / Footer)
+- `analyse.html` — analyse détaillée du contrôle
 
 Hébergé via **GitHub Pages**.

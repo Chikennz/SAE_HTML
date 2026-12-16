@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse détaillée – Contrôle HTML / CSS</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+      color: #222;
+      background: #fafafa;
+    }
+    h1 { font-size: 1.6rem; }
+    h2 { margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 4px; }
+    h3 { margin-top: 26px; }
+    pre {
+      background: #1e1e1e;
+      color: #eee;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+    code { background: #e8e8e8; padding: 1px 5px; border-radius: 4px; }
+    pre code { background: none; padding: 0; }
+    .retour { display: inline-block; margin-right: 12px; font-weight: bold; }
+    .piege { background: #fff3cd; border-left: 4px solid #e0a800; padding: 10px 14px; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+  </style>
+</head>
+<body>
+
+<a class="retour" href="index.html">← Accueil</a>
+<a class="retour" href="controle.html">Voir la réponse →</a>
+
+<h1>Analyse détaillée du contrôle HTML / CSS</h1>
+
+<p>Le but : reproduire la maquette avec 5 zones (Header, Aside, Navigation, Article, Footer) en séparant le HTML (la <strong>structure</strong>) et le CSS (l'<strong>apparence</strong>) dans deux fichiers : <code>controle.html</code> et <code>controle.css</code>.</p>
+
+<!-- ===================================================== -->
+<h2>1. Comment on lit la maquette</h2>
+
+<p>Avant d'écrire du code, on découpe l'image en lignes et en colonnes :</p>
+
+<pre><code>┌───────────────────────────────┐
+│            Header             │  ligne 1 (≈ 30 %)
+├─────────────┬─────────────────┤
+│             │   Navigation    │  ligne 2 (≈ 21 %)
+│    Aside    ├─────────────────┤
+│  Prénom 1-3 │     Article     │  ligne 3 (≈ 27 %)
+├─────────────┴─────────────────┤
+│            Footer             │  ligne 4 (≈ 22 %)
+└───────────────────────────────┘
+   colonne 1      colonne 2
+     45 %           55 %</code></pre>
+
+<ul>
+  <li><strong>4 lignes</strong> et <strong>2 colonnes</strong>.</li>
+  <li>Header et Footer prennent <strong>toute la largeur</strong> (les 2 colonnes).</li>
+  <li>Aside prend <strong>2 lignes de haut</strong> (à côté de Navigation ET d'Article).</li>
+  <li>Chaque zone a un gris différent : l'Aside est le plus foncé.</li>
+</ul>
+
+<p>Ce découpage colle parfaitement à <strong>CSS Grid</strong>, c'est pour ça qu'on l'utilise.</p>
+
+<!-- ===================================================== -->
+<h2>2. Le fichier HTML, ligne par ligne</h2>
+
+<h3>L'en-tête du document</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Contrôle HTML / CSS&lt;/title&gt;
+  &lt;link rel="stylesheet" href="controle.css"&gt;
+&lt;/head&gt;</code></pre>
+
+<table>
+  <tr><th>Ligne</th><th>Rôle</th></tr>
+  <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Dit au navigateur que c'est du HTML5. Toujours en première ligne.</td></tr>
+  <tr><td><code>&lt;html lang="fr"&gt;</code></td><td>Balise racine. <code>lang="fr"</code> indique la langue (utile pour l'accessibilité et Google).</td></tr>
+  <tr><td><code>&lt;head&gt;</code></td><td>Contient les infos <em>sur</em> la page, qui ne s'affichent pas dedans.</td></tr>
+  <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Encodage des caractères. Sans ça, les accents de « Prénom » peuvent s'afficher mal (Prénom).</td></tr>
+  <tr><td><code>&lt;meta name="viewport" …&gt;</code></td><td>Adapte la page à la largeur de l'écran (téléphone). Sans ça, le site est « dézoomé » sur mobile.</td></tr>
+  <tr><td><code>&lt;title&gt;</code></td><td>Texte affiché dans l'onglet du navigateur.</td></tr>
+  <tr><td><code>&lt;link rel="stylesheet" href="controle.css"&gt;</code></td><td><strong>La ligne la plus importante du contrôle</strong> : elle relie le HTML au fichier CSS séparé. <code>rel="stylesheet"</code> = « c'est une feuille de style », <code>href</code> = le chemin du fichier.</td></tr>
+</table>
+
+<div class="piege"><strong>Piège :</strong> si le CSS ne s'applique pas, vérifie que <code>controle.css</code> est dans le <em>même dossier</em> que le HTML et que le nom est écrit exactement pareil (majuscules comprises).</div>
+
+<h3>Le corps : les balises sémantiques</h3>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;  &lt;h1&gt;Header&lt;/h1&gt;  &lt;/header&gt;
+
+  &lt;aside&gt;
+    &lt;h2&gt;Aside&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Prénom 1&lt;/li&gt;
+      &lt;li&gt;Prénom 2&lt;/li&gt;
+      &lt;li&gt;Prénom 3&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+
+  &lt;nav&gt;      &lt;h2&gt;Navigation&lt;/h2&gt; &lt;/nav&gt;
+  &lt;article&gt;  &lt;h2&gt;Article&lt;/h2&gt;    &lt;/article&gt;
+  &lt;footer&gt;   &lt;h2&gt;Footer&lt;/h2&gt;     &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+<p>On utilise les <strong>balises sémantiques HTML5</strong>, qui portent exactement le nom des zones de la maquette. C'est ce que le prof attend : ne pas tout faire avec des <code>&lt;div&gt;</code>.</p>
+
+<table>
+  <tr><th>Balise</th><th>Signification</th></tr>
+  <tr><td><code>&lt;header&gt;</code></td><td>En-tête de la page (logo, titre du site).</td></tr>
+  <tr><td><code>&lt;nav&gt;</code></td><td>Zone de navigation (le menu, les liens).</td></tr>
+  <tr><td><code>&lt;aside&gt;</code></td><td>Contenu « à côté » du contenu principal (barre latérale).</td></tr>
+  <tr><td><code>&lt;article&gt;</code></td><td>Contenu principal, autonome.</td></tr>
+  <tr><td><code>&lt;footer&gt;</code></td><td>Pied de page (contact, mentions légales).</td></tr>
+</table>
+
+<ul>
+  <li><code>&lt;h1&gt;</code> = titre principal. On n'en met <strong>qu'un seul</strong> par page, donc dans le header. Les autres titres sont des <code>&lt;h2&gt;</code>.</li>
+  <li><code>&lt;ul&gt;</code> = liste non ordonnée, <code>&lt;li&gt;</code> = un élément de la liste. Les 3 prénoms forment une liste, donc c'est la bonne balise (plutôt que 3 paragraphes).</li>
+  <li><strong>Pourquoi l'aside est écrit avant nav ?</strong> L'ordre dans le HTML n'a pas d'importance pour l'affichage : c'est la grille CSS qui place chaque zone. On l'a mis dans l'ordre de lecture gauche → droite.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>3. Le fichier CSS, règle par règle</h2>
+
+<h3>Règle 1 : la remise à zéro</h3>
+<pre><code>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}</code></pre>
+<ul>
+  <li><code>*</code> = sélecteur universel, ça vise <strong>tous</strong> les éléments.</li>
+  <li><code>margin: 0; padding: 0;</code> : le navigateur ajoute des marges par défaut (au body, aux titres, aux listes). Sans ça, il y a une bordure blanche autour de la page et des trous entre les blocs.</li>
+  <li><code>box-sizing: border-box;</code> : le padding est compté <em>dans</em> la largeur de l'élément. Sans ça, un bloc de 45 % + 55 px de padding déborderait.</li>
+</ul>
+
+<h3>Règle 2 : la grille sur le body</h3>
+<pre><code>body {
+  font-family: Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: 30fr 21fr 27fr 22fr;
+  grid-template-areas:
+    "header  header"
+    "aside   nav"
+    "aside   article"
+    "footer  footer";
+}</code></pre>
+
+<table>
+  <tr><th>Propriété</th><th>Explication</th></tr>
+  <tr><td><code>font-family</code></td><td>La police de toute la page. Helvetica si elle existe, sinon Arial, sinon n'importe quelle police sans empattement. Les enfants en héritent.</td></tr>
+  <tr><td><code>min-height: 100vh</code></td><td><code>vh</code> = « viewport height ». 100vh = toute la hauteur de l'écran. La maquette remplit l'écran.</td></tr>
+  <tr><td><code>display: grid</code></td><td>Transforme le body en grille. Ses enfants directs (header, aside, nav, article, footer) deviennent des cases de la grille.</td></tr>
+  <tr><td><code>grid-template-columns: 45% 55%</code></td><td>2 colonnes : la gauche fait 45 % de la largeur, la droite 55 % (mesuré sur la maquette).</td></tr>
+  <tr><td><code>grid-template-rows: 30fr 21fr 27fr 22fr</code></td><td>4 lignes. <code>fr</code> = « fraction » de l'espace dispo. Les 4 font 100 parts, donc le header prend 30 % de la hauteur, etc.</td></tr>
+  <tr><td><code>grid-template-areas</code></td><td>On <strong>dessine</strong> la page avec des noms. Chaque chaîne entre guillemets = une ligne, chaque mot = une colonne. Écrire <code>header</code> deux fois sur la ligne = il prend les 2 colonnes. Écrire <code>aside</code> sur deux lignes = il prend 2 lignes de haut.</td></tr>
+</table>
+
+<div class="piege"><strong>Piège :</strong> chaque ligne de <code>grid-template-areas</code> doit avoir le <strong>même nombre de mots</strong> (ici 2), et une zone doit former un <strong>rectangle</strong>. Sinon toute la grille est ignorée.</div>
+
+<h3>Règle 3 : placer et colorer chaque bloc</h3>
+<pre><code>header  { grid-area: header;  background-color: #929292; }
+aside   { grid-area: aside;   background-color: #505050; }
+nav     { grid-area: nav;     background-color: #666666; }
+article { grid-area: article; background-color: #999999; }
+footer  { grid-area: footer;  background-color: #a6a6a6; }</code></pre>
+<ul>
+  <li><code>grid-area: header;</code> relie la balise au nom utilisé dans <code>grid-template-areas</code>. C'est ce qui « range » chaque balise dans sa case.</li>
+  <li><code>background-color</code> en hexadécimal <code>#RRGGBB</code> : quand R, G et B sont égaux, c'est un gris. Plus le nombre est petit, plus c'est foncé (<code>#505050</code> = l'Aside, le plus sombre ; <code>#a6a6a6</code> = le Footer, le plus clair).</li>
+</ul>
+
+<h3>Règle 4 : centrer les titres</h3>
+<pre><code>header, nav, article, footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code></pre>
+<ul>
+  <li>La virgule permet d'appliquer la même règle à plusieurs sélecteurs d'un coup.</li>
+  <li><code>display: flex</code> : le bloc devient un conteneur flexible.</li>
+  <li><code>justify-content: center</code> : centre <strong>horizontalement</strong>.</li>
+  <li><code>align-items: center</code> : centre <strong>verticalement</strong>.</li>
+  <li>L'aside n'est <strong>pas</strong> dans la liste, parce que dans la maquette son titre est en haut à gauche, pas au centre.</li>
+</ul>
+
+<div class="piege"><strong>À retenir :</strong> <code>display: flex</code> + <code>justify-content: center</code> + <code>align-items: center</code> = la recette classique pour centrer parfaitement. Elle tombe souvent en contrôle.</div>
+
+<h3>Règle 5 : les titres</h3>
+<pre><code>h1, h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #000000;
+}</code></pre>
+<ul>
+  <li><code>font-size: 2.2rem</code> : <code>rem</code> = multiple de la taille de base (16 px), donc ≈ 35 px. Sur la maquette, tous les titres ont la même taille, donc on met h1 et h2 pareil.</li>
+  <li><code>font-weight: bold</code> : texte en gras.</li>
+  <li><code>color: #000000</code> : noir.</li>
+</ul>
+
+<h3>Règle 6 : l'aside et les prénoms</h3>
+<pre><code>aside {
+  padding: 30px 55px;
+}
+aside ul {
+  list-style: none;
+  text-align: center;
+  margin-top: 100px;
+}
+aside li {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 22px;
+}</code></pre>
+<ul>
+  <li><code>padding: 30px 55px</code> : espace <em>intérieur</em>. 2 valeurs = haut/bas 30 px, gauche/droite 55 px. Ça décale le titre « Aside » du coin, comme sur la maquette.</li>
+  <li><code>aside ul</code> : sélecteur <strong>descendant</strong>, il vise seulement les <code>ul</code> qui sont <em>dans</em> un aside.</li>
+  <li><code>list-style: none</code> : enlève les puces (•) de la liste.</li>
+  <li><code>text-align: center</code> : centre les prénoms horizontalement.</li>
+  <li><code>margin-top: 100px</code> : espace <em>extérieur</em> au-dessus de la liste, pour l'éloigner du titre.</li>
+  <li><code>margin-bottom: 22px</code> sur les <code>li</code> : espace entre chaque prénom.</li>
+  <li>Les prénoms sont un peu plus petits (1.6rem) que les titres, comme sur la maquette.</li>
+</ul>
+
+<div class="piege"><strong>Padding ou margin ?</strong> <code>padding</code> = espace à l'intérieur de la boîte (la couleur de fond s'étend dessous). <code>margin</code> = espace à l'extérieur de la boîte (transparent).</div>
+
+<h3>Règle 7 (bonus) : version téléphone</h3>
+<pre><code>@media (max-width: 600px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "header"
+      "nav"
+      "aside"
+      "article"
+      "footer";
+  }
+  header, nav, article, footer {
+    min-height: 150px;
+  }
+}</code></pre>
+<ul>
+  <li><code>@media (max-width: 600px)</code> : ces règles ne s'appliquent que si l'écran fait 600 px de large ou moins.</li>
+  <li>On passe à <strong>une seule colonne</strong> et on empile les zones les unes sous les autres.</li>
+  <li><code>min-height: 150px</code> : chaque bloc garde une hauteur minimum pour rester lisible.</li>
+  <li>Ce n'est pas demandé dans la maquette, mais c'est un plus si tu as le temps.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>4. Si le prof interdit Grid : la version Flexbox</h2>
+
+<p>Il faut alors regrouper la partie du milieu dans un conteneur, et la colonne de droite dans un autre :</p>
+
+<pre><code>&lt;header&gt;…&lt;/header&gt;
+&lt;div class="milieu"&gt;
+  &lt;aside&gt;…&lt;/aside&gt;
+  &lt;div class="droite"&gt;
+    &lt;nav&gt;…&lt;/nav&gt;
+    &lt;article&gt;…&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;footer&gt;…&lt;/footer&gt;</code></pre>
+
+<pre><code>body    { display: flex; flex-direction: column; min-height: 100vh; }
+header  { flex: 30; }
+.milieu { flex: 48; display: flex; }          /* aside à côté de .droite */
+aside   { width: 45%; }
+.droite { width: 55%; display: flex; flex-direction: column; }
+nav     { flex: 21; }
+article { flex: 27; }
+footer  { flex: 22; }</code></pre>
+
+<p><code>flex-direction: column</code> empile verticalement, <code>display: flex</code> seul met côte à côte. Les chiffres de <code>flex</code> jouent le même rôle que les <code>fr</code> de Grid.</p>
+
+<!-- ===================================================== -->
+<h2>5. Checklist pour le jour du contrôle</h2>
+<ol>
+  <li>Deux fichiers : <code>.html</code> et <code>.css</code>, dans le même dossier.</li>
+  <li>La ligne <code>&lt;link rel="stylesheet" href="controle.css"&gt;</code> dans le <code>&lt;head&gt;</code>.</li>
+  <li><code>&lt;meta charset="UTF-8"&gt;</code> pour les accents.</li>
+  <li>Les balises sémantiques : header, nav, aside, article, footer.</li>
+  <li>Un seul <code>&lt;h1&gt;</code>, les prénoms dans un <code>&lt;ul&gt;</code>.</li>
+  <li>La remise à zéro <code>* { margin: 0; padding: 0; }</code>.</li>
+  <li>La grille : columns, rows, areas, puis <code>grid-area</code> sur chaque bloc.</li>
+  <li>Le centrage avec flex.</li>
+  <li>Vérifier dans le navigateur avec F12 si un bloc n'est pas à sa place.</li>
+</ol>
+
+<p><a class="retour" href="controle.html">Voir la réponse →</a></p>
+
+</body>
+</html>
