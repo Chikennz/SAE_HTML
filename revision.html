@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision — SAÉ 1.1 Challenge FTP</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --rose:#db2777; --cyan:#0891b2;
+  --vert:#059669; --ambre:#d97706; --encre:#0f172a; --ardoise:#334155;
+  --gris:#64748b; --nuage:#f1f5f9; --rayon:14px; --ombre:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--encre); background:var(--nuage); line-height:1.7;}
+header.hero{background:linear-gradient(135deg,var(--indigo) 0%,var(--violet) 55%,var(--rose) 100%);
+  color:#fff; text-align:center; padding:clamp(48px,10vw,80px) clamp(18px,5vw,24px) clamp(56px,11vw,80px);
+  position:relative; overflow:hidden;}
+header.hero::after{content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.18),transparent 40%),
+             radial-gradient(circle at 80% 70%,rgba(255,255,255,.12),transparent 45%);}
+header.hero h1{font-size:clamp(1.9rem,6vw,2.8rem); letter-spacing:-1px; line-height:1.15; position:relative;}
+header.hero p{font-size:clamp(1rem,3.2vw,1.15rem); opacity:.93; margin-top:12px; position:relative;}
+.badges{margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative;}
+.badge{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3);
+  padding:6px 16px; border-radius:30px; font-size:.85rem; font-weight:600;}
+nav.menu{position:sticky; top:0; z-index:100; background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2e8f0; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+  padding:12px 16px; box-shadow:0 2px 10px rgba(15,23,42,.04);}
+nav.menu a{color:var(--ardoise); text-decoration:none; font-weight:600; font-size:.9rem;
+  padding:8px 14px; border-radius:30px; transition:all .2s;}
+nav.menu a:hover{background:var(--indigo); color:#fff; transform:translateY(-2px);}
+main{max-width:960px; margin:0 auto; padding:clamp(18px,4vw,30px) clamp(12px,4vw,20px) 100px;}
+section{background:#fff; border-radius:var(--rayon); box-shadow:var(--ombre);
+  padding:30px clamp(18px,4vw,34px); margin:26px 0; border-top:5px solid var(--indigo);}
+h2{color:var(--indigo); font-size:clamp(1.3rem,4.5vw,1.6rem); margin-bottom:6px;
+  display:flex; align-items:center; gap:12px;}
+.n{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; flex:none;
+  background:var(--indigo); color:#fff; border-radius:12px; font-size:1.05rem; font-weight:700;}
+h3{color:var(--cyan); margin:22px 0 8px; font-size:1.12rem;}
+p{margin:10px 0; color:var(--ardoise);}
+ul,ol{margin:10px 0 10px 22px; color:var(--ardoise);} li{margin:6px 0;}
+strong{color:var(--encre);}
+code{background:#eef2ff; color:var(--indigo); padding:2px 7px; border-radius:6px;
+  font-family:'Consolas','Courier New',monospace; font-size:.88em; font-weight:600;
+  overflow-wrap:anywhere; word-break:break-word;}
+pre{background:var(--encre); color:#e2e8f0; border-radius:var(--rayon); padding:18px 20px;
+  overflow-x:auto; margin:14px 0; font-size:.9rem; line-height:1.55; box-shadow:var(--ombre);}
+pre code{background:none; color:#e2e8f0; padding:0; font-weight:400; overflow-wrap:normal; word-break:normal;}
+.cmt{color:#64748b; font-style:italic;} .kw{color:#f0abfc;} .str{color:#86efac;} .fn{color:#7dd3fc;}
+table{border-collapse:collapse; width:100%; margin:16px 0; font-size:.92rem; border-radius:10px;
+  overflow:hidden; box-shadow:var(--ombre);}
+th,td{padding:11px 14px; text-align:left; border-bottom:1px solid #e2e8f0;}
+th{background:var(--encre); color:#fff; font-weight:600;}
+tr:nth-child(even){background:var(--nuage);}
+.astuce{background:#ecfdf5; border-left:4px solid var(--vert); padding:12px 16px; border-radius:8px; margin:14px 0; color:#065f46;}
+.attn{background:#fffbeb; border-left:4px solid var(--ambre); padding:12px 16px; border-radius:8px; margin:14px 0; color:#92400e;}
+.cle{background:linear-gradient(135deg,#faf5ff,#eff6ff); border:1px dashed var(--violet);
+  border-radius:var(--rayon); padding:16px 20px; margin:16px 0;}
+details{background:var(--nuage); border-radius:10px; padding:14px 18px; margin:12px 0; border:1px solid #e2e8f0;}
+details summary{cursor:pointer; font-weight:700; color:var(--indigo);}
+details[open] summary{margin-bottom:10px;}
+.mini{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px;}
+.mini div{background:var(--nuage); border-radius:10px; padding:12px 14px; font-size:.9rem;}
+.mini b{color:var(--encre);}
+footer.pied{background:var(--encre); color:#cbd5e1; text-align:center; padding:34px 20px;}
+footer.pied a{color:#a5b4fc;}
+@media (max-width:640px){
+  section{padding:22px 18px;} nav.menu{gap:4px; padding:10px 8px;}
+  nav.menu a{font-size:.82rem; padding:7px 11px;}
+  .mini{grid-template-columns:1fr;}
+  table{display:block; overflow-x:auto; white-space:nowrap;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Révision — Challenge FTP 🛰️</h1>
+  <p>Tout comprendre : FTP, Wireshark, Scapy, le chiffrement Sith et le sniffer temps réel</p>
+  <div class="badges">
+    <span class="badge">🎓 SAÉ 1.1 — BUT R&amp;T</span>
+    <span class="badge">🐍 Python + Scapy</span>
+    <span class="badge">🔐 Cybersécurité</span>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="#projet">Le projet</a>
+  <a href="#ftp">Le FTP</a>
+  <a href="#wireshark">Wireshark</a>
+  <a href="#scapy">Scapy</a>
+  <a href="#chiffrement">Chiffrement</a>
+  <a href="#sniffer">Le sniffer</a>
+  <a href="#secu">Sécurité</a>
+  <a href="#memo">Mémo</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<!-- ====== LE PROJET ====== -->
+<section id="projet">
+  <h2><span class="n">0</span> Le projet en bref</h2>
+  <p>Scénario Star Wars : on joue un espion qui veut <strong>intercepter les communications
+  de l'Empire Sith</strong> pour récupérer des données sensibles. La cible, c'est le protocole
+  <strong>FTP</strong>, qui transfère des fichiers <strong>sans chiffrement</strong>.</p>
+  <p>On démontre une attaque <strong>Man-in-the-Middle</strong> (MITM) : se placer au milieu de
+  la communication pour l'espionner. Le projet se fait en 3 temps :</p>
+  <ol>
+    <li><strong>Analyser</strong> une capture réseau (Wireshark) ;</li>
+    <li><strong>Automatiser</strong> l'extraction avec Python + Scapy ;</li>
+    <li><strong>Mettre en pratique</strong> en temps réel entre deux PC (FileZilla).</li>
+  </ol>
+</section>
+
+<!-- ====== LE FTP ====== -->
+<section id="ftp">
+  <h2><span class="n">1</span> Le protocole FTP</h2>
+  <p>FTP = <em>File Transfer Protocol</em>. Il sert à transférer des fichiers, et il utilise
+  <strong>deux connexions</strong> :</p>
+  <ul>
+    <li>La connexion de <strong>contrôle</strong> (les commandes) sur le <strong>port 21</strong> ;</li>
+    <li>La connexion de <strong>données</strong> (le fichier lui-même) sur un <strong>port négocié</strong>.</li>
+  </ul>
+
+  <h3>Les commandes (envoyées par le client = Request)</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>USER</code></td><td>envoyer l'identifiant</td></tr>
+    <tr><td><code>PASS</code></td><td>envoyer le mot de passe</td></tr>
+    <tr><td><code>PORT</code></td><td>négocier la connexion de données (mode actif)</td></tr>
+    <tr><td><code>RETR</code></td><td>télécharger un fichier (<em>Retrieve</em>)</td></tr>
+    <tr><td><code>STOR</code></td><td>envoyer un fichier (<em>Store</em>)</td></tr>
+    <tr><td><code>NLST</code> / <code>LIST</code></td><td>lister les fichiers du dossier</td></tr>
+  </table>
+
+  <h3>Les codes du serveur (Response = 3 chiffres)</h3>
+  <table>
+    <tr><th>Code</th><th>Signification</th></tr>
+    <tr><td><code>220</code></td><td>serveur prêt (message d'accueil)</td></tr>
+    <tr><td><code>331</code></td><td>login accepté, mot de passe demandé</td></tr>
+    <tr><td><code>230</code></td><td>utilisateur connecté (succès)</td></tr>
+    <tr><td><code>200</code></td><td>commande (PORT) acceptée</td></tr>
+    <tr><td><code>226</code></td><td>transfert terminé</td></tr>
+    <tr><td><code>227</code></td><td>entrée en mode passif</td></tr>
+  </table>
+  <div class="astuce">💡 <strong>Le 1er chiffre donne le sens :</strong> <strong>2</strong> = succès,
+  <strong>3</strong> = accepté mais il manque une info, <strong>4</strong> ou <strong>5</strong> = erreur.</div>
+
+  <h3>Mode actif vs passif</h3>
+  <ul>
+    <li><strong>Actif</strong> : le <em>client</em> envoie <code>PORT h1,h2,h3,h4,p1,p2</code> ;</li>
+    <li><strong>Passif</strong> : le <em>serveur</em> répond <code>227 ... (h1,h2,h3,h4,p1,p2)</code>.</li>
+  </ul>
+  <div class="cle">
+    <strong>Calcul du port de données :</strong> à partir de <code>h1,h2,h3,h4,p1,p2</code>,
+    on ne garde que les 2 derniers nombres :
+    <pre><code>port = p1 × 256 + p2</code></pre>
+    Exemple : <code>...,219,172</code> → 219 × 256 + 172 = <strong>56236</strong>.
+  </div>
+</section>
+
+<!-- ====== WIRESHARK ====== -->
+<section id="wireshark">
+  <h2><span class="n">2</span> L'analyse Wireshark</h2>
+  <p>Wireshark est un <strong>analyseur de protocole</strong> : il capture tous les paquets du
+  réseau et les affiche. On filtre avec <code>ftp</code> (puis <code>ftp-data</code> pour le fichier).</p>
+  <p>On y voit l'alternance <strong>Request</strong> (client) / <strong>Response</strong> (serveur).
+  Et surtout, <strong>LA faiblesse</strong> : tout est <strong>en clair</strong>.</p>
+  <pre><code>72 Request:  USER Dark_Sidius
+94 Response: 331 Password required for Dark_Sidius.
+71 Request:  PASS Dark_Force      <span class="cmt"># mot de passe lisible !</span>
+87 Response: 230 User Dark_Sidius logged in.</code></pre>
+  <div class="attn">⚠️ N'importe qui qui écoute le réseau lit le mot de passe <strong>sans rien
+  déchiffrer</strong>. C'est tout le problème du FTP.</div>
+</section>
+
+<!-- ====== SCAPY ====== -->
+<section id="scapy">
+  <h2><span class="n">3</span> Scapy (Python)</h2>
+  <p>Scapy est une bibliothèque Python pour <strong>analyser et forger</strong> des paquets réseau.
+  On lit une capture avec <code>rdpcap</code> :</p>
+  <pre><code><span class="kw">from</span> scapy.all <span class="kw">import</span> *
+paquets = <span class="fn">rdpcap</span>(<span class="str">"McDiarmid.pcapng"</span>)
+paquets.<span class="fn">summary</span>()   <span class="cmt"># resume des paquets</span></code></pre>
+
+  <h3>Les couches d'un paquet</h3>
+  <p>Un paquet est fait de couches emboîtées : <code>Ether</code> / <code>IP</code> /
+  <code>TCP</code> / <code>Raw</code>. La couche <strong>Raw</strong>, c'est le <strong>contenu
+  applicatif</strong> — là où se trouvent les commandes FTP.</p>
+
+  <h3>La ligne clé décortiquée</h3>
+  <pre><code>paquets[<span class="str">2</span>][Raw].load.<span class="fn">split</span>(sep=<span class="kw">None</span>)[<span class="str">1</span>].<span class="fn">decode</span>(<span class="str">'UTF8'</span>)</code></pre>
+  <table>
+    <tr><th>Morceau</th><th>Ce que ça fait</th></tr>
+    <tr><td><code>paquets[2]</code></td><td>le 3e paquet (on compte à partir de 0)</td></tr>
+    <tr><td><code>[Raw].load</code></td><td>les données brutes (octets)</td></tr>
+    <tr><td><code>.split(sep=None)</code></td><td>découpe selon les espaces → une liste</td></tr>
+    <tr><td><code>[1]</code></td><td>le 2e mot (la valeur après USER)</td></tr>
+    <tr><td><code>.decode('UTF8')</code></td><td>convertit les octets en texte lisible</td></tr>
+  </table>
+</section>
+
+<!-- ====== CHIFFREMENT ====== -->
+<section id="chiffrement">
+  <h2><span class="n">4</span> Le chiffrement par substitution</h2>
+  <div class="attn">⚠️ <strong>Ce n'est PAS un chiffre de César</strong> (décalage). C'est une
+  <strong>substitution</strong> : chaque lettre est remplacée par une autre selon une
+  <strong>table fixe</strong>.</div>
+  <pre><code>clair   = <span class="str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+chiffre = <span class="str">"WSERDXCFTYGVBHUNJIOKLMPAZQ"</span></code></pre>
+  <p>Un <strong>A</strong> s'écrit <strong>W</strong>, un <strong>B</strong> s'écrit <strong>S</strong>, etc.
+  Pour déchiffrer, on cherche la <strong>position</strong> de la lettre chiffrée dans
+  <code>chiffre</code> avec <code>find</code>, et on prend la lettre de même position dans <code>clair</code>.</p>
+  <pre><code><span class="kw">def</span> <span class="fn">dechiffre</span>(message):
+    clair   = <span class="str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+    chiffre = <span class="str">"WSERDXCFTYGVBHUNJIOKLMPAZQ"</span>
+    k = <span class="str">""</span>
+    <span class="kw">for</span> c <span class="kw">in</span> message:
+        pos = chiffre.<span class="fn">find</span>(c)
+        <span class="kw">if</span> pos == -<span class="str">1</span>:      <span class="cmt"># pas une lettre (espace, point...) </span>
+            k += c             <span class="cmt"># on garde tel quel</span>
+        <span class="kw">else</span>:
+            k += clair[pos]    <span class="cmt"># on dechiffre</span>
+    <span class="kw">return</span> k</code></pre>
+  <div class="astuce">💡 <strong>Le piège à retenir :</strong> si <code>find</code> ne trouve pas
+  le caractère (espace, point, apostrophe, <code>&amp;</code>...), il renvoie <strong>-1</strong>.
+  Il faut tester <code>== -1</code> <em>avant</em> d'indexer, sinon <code>clair[-1]</code> renvoie
+  <strong>Z</strong> (dernier caractère) → bug « LAZFORCE ».</div>
+</section>
+
+<!-- ====== LE SNIFFER ====== -->
+<section id="sniffer">
+  <h2><span class="n">5</span> Le sniffer temps réel</h2>
+  <p>On passe de la capture enregistrée au <strong>temps réel</strong> grâce à <code>sniff</code>.
+  Au lieu d'une boucle <code>for</code>, c'est <code>sniff</code> qui appelle notre fonction à
+  <strong>chaque paquet reçu</strong>.</p>
+  <pre><code><span class="fn">sniff</span>(iface=<span class="str">"..."</span>, filter=<span class="str">"tcp"</span>, prn=recup_tout, store=<span class="kw">False</span>)</code></pre>
+  <table>
+    <tr><th>Réglage</th><th>Rôle</th></tr>
+    <tr><td><code>iface</code></td><td>sur quelle carte réseau écouter</td></tr>
+    <tr><td><code>filter="tcp"</code></td><td>ne capturer que le TCP (FTP est en TCP)</td></tr>
+    <tr><td><code>prn=recup_tout</code></td><td><strong>le cœur</strong> : exécute notre fonction à chaque paquet</td></tr>
+    <tr><td><code>store=False</code></td><td>oublie le paquet après → ne sature pas la mémoire</td></tr>
+  </table>
+
+  <h3>Pourquoi des variables globales ?</h3>
+  <p>En temps réel, les paquets arrivent <strong>un par un</strong>. Il faut <strong>garder en
+  mémoire</strong> le login, le port, le nom... d'un paquet à l'autre. On met donc les variables
+  <strong>à l'extérieur</strong> de la fonction, et <code>global</code> permet de les modifier.</p>
+  <div class="astuce">💡 Règle : <code>login = ...</code> (réassignation) → il faut <code>global</code>.
+  Mais <code>deja_vu.add(...)</code> (on modifie le contenu) → <strong>pas besoin</strong>.</div>
+
+  <h3>La variable <code>deja_vu</code></h3>
+  <p>En TCP, un même paquet peut être <strong>renvoyé plusieurs fois</strong> (retransmission).
+  <code>deja_vu</code> est un <code>set()</code> qui mémorise les numéros (<code>seq</code>) déjà
+  vus, pour ne pas ajouter deux fois les mêmes octets (sinon le fichier est corrompu).</p>
+
+  <h3>Reconstruire le fichier</h3>
+  <p>On empile les octets de la connexion de données (<code>donnes += bytes(payload)</code>), puis
+  on écrit le fichier quand le transfert se termine — soit au code <strong>226</strong>, soit à la
+  fermeture de la connexion (flag <strong>FIN</strong>) :</p>
+  <pre><code>f = <span class="fn">open</span>(nom, <span class="str">"wb"</span>)   <span class="cmt"># nom = le vrai nom (ex: attaque_sith.pdf)</span>
+f.<span class="fn">write</span>(donnes)
+f.<span class="fn">close</span>()</code></pre>
+  <div class="astuce">💡 <code>b"RETR"</code> : le <strong>b</strong> veut dire <strong>bytes</strong>
+  (octets). On compare des octets avec des octets, car <code>payload</code> est en octets.</div>
+</section>
+
+<!-- ====== SÉCURITÉ ====== -->
+<section id="secu">
+  <h2><span class="n">6</span> Comment se protéger ?</h2>
+  <p>Le FTP est vulnérable parce que tout circule en clair. Contre un Man-in-the-Middle :</p>
+  <ul>
+    <li><strong>Protocole sécurisé</strong> : <strong>FTPS</strong> ou <strong>SFTP</strong> →
+    les données sont <strong>chiffrées</strong>, + un <strong>certificat</strong> garantit le serveur ;</li>
+    <li><strong>Mode passif</strong> : le client gère la connexion → extraction plus difficile ;</li>
+    <li><strong>Outils réseau</strong> : rendent le flux illisible et <strong>coupent</strong> en cas
+    de modification inattendue.</li>
+  </ul>
+  <div class="cle">🔑 <strong>Règle d'or :</strong> ne jamais faire transiter de données sensibles
+  <strong>en clair</strong>.</div>
+</section>
+
+<!-- ====== MÉMO ====== -->
+<section id="memo">
+  <h2><span class="n">7</span> Mémo express (à connaître)</h2>
+  <div class="mini">
+    <div><b>Protocole</b><br>FTP — port 21</div>
+    <div><b>IP client</b><br>192.168.35.24</div>
+    <div><b>IP serveur</b><br>192.168.35.235</div>
+    <div><b>Login</b><br>Dark_Sidius</div>
+    <div><b>Mot de passe</b><br>Dark_Force</div>
+    <div><b>Fichier</b><br>attaque_sith.pdf</div>
+    <div><b>Taille</b><br>128 718 octets (PDF)</div>
+    <div><b>Port données</b><br>56236 = 219×256+172</div>
+  </div>
+  <p style="margin-top:14px;">Message déchiffré : ordre d'<strong>attaque sur la planète Ando</strong>,
+  signé <strong>Dark Plageuis</strong>.</p>
+</section>
+
+<!-- ====== QUIZ ====== -->
+<section id="quiz">
+  <h2><span class="n">8</span> Quiz de révision</h2>
+  <p>Réponds dans ta tête, puis clique pour vérifier 👇</p>
+
+  <details><summary>1. Sur quel port passent les commandes FTP ?</summary>
+    Le <strong>port 21</strong> (connexion de contrôle). Les données passent sur un port négocié à part.</details>
+  <details><summary>2. À quoi sert la commande RETR ?</summary>
+    À <strong>télécharger</strong> un fichier depuis le serveur (<em>Retrieve</em>). <code>STOR</code>, lui, sert à envoyer.</details>
+  <details><summary>3. Que signifie le code serveur 230 ?</summary>
+    L'utilisateur est <strong>connecté</strong> : l'authentification a réussi.</details>
+  <details><summary>4. Comment calcule-t-on le port de données ?</summary>
+    <code>port = p1 × 256 + p2</code>, avec les 2 derniers nombres de <code>PORT h1,h2,h3,h4,p1,p2</code>.</details>
+  <details><summary>5. Pourquoi FTP est-il dangereux ?</summary>
+    Parce que <strong>tout circule en clair</strong> : login, mot de passe et fichiers sont lisibles par quiconque écoute.</details>
+  <details><summary>6. Dans dechiffre, que renvoie find pour un espace ?</summary>
+    <strong>-1</strong> (l'espace n'est pas dans la table). On garde alors le caractère tel quel.</details>
+  <details><summary>7. À quoi sert prn dans sniff ?</summary>
+    À exécuter notre fonction <strong>à chaque paquet reçu</strong>. C'est le cœur du sniffer temps réel.</details>
+  <details><summary>8. Pourquoi des variables globales dans le sniffer ?</summary>
+    Pour <strong>garder les infos en mémoire</strong> entre les paquets (ils arrivent un par un). <code>global</code> permet de les modifier.</details>
+  <details><summary>9. À quoi sert deja_vu ?</summary>
+    À <strong>ignorer les paquets retransmis</strong> par TCP, pour ne pas corrompre le fichier reconstruit.</details>
+  <details><summary>10. Deux protocoles sécurisés qui remplacent FTP ?</summary>
+    <strong>FTPS</strong> et <strong>SFTP</strong> (données chiffrées).</details>
+</section>
+
+</main>
+
+<footer class="pied">
+  <p>SAÉ 1.1 — Challenge FTP · BUT R&amp;T · <a href="index.html">← retour à l'accueil</a></p>
+</footer>
+
+</body>
+</html>
