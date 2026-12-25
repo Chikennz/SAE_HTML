@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision — R1.03 Réseaux locaux</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="r103.css">
+</head>
+<body>
+
+<div class="barre-controle">
+  <a class="btn-controle" href="index.html">← Accueil du site</a>
+</div>
+
+<header class="hero">
+  <h1>R1.03 — Réseaux locaux et équipements actifs</h1>
+  <p>Le cours résumé en 7 chapitres, avec les réponses aux questions de révision</p>
+</header>
+
+<nav class="menu">
+  <a href="#ch1">1. LAN</a>
+  <a href="#ch2">2. Ethernet</a>
+  <a href="#ch3">3. ARP</a>
+  <a href="#ch4">4. Switch</a>
+  <a href="#ch5">5. VLAN</a>
+  <a href="#ch6">6. Inter-VLAN</a>
+  <a href="#ch7">7. STP</a>
+  <a href="#memo">Mémo</a>
+</nav>
+
+<main>
+
+  <section id="fil">
+    <h2>Le fil du cours</h2>
+    <p>Tout s'enchaîne : un <strong>switch</strong> envoie des <strong>trames Ethernet</strong> grâce aux adresses MAC.
+    <strong>ARP</strong> trouve ces adresses MAC à partir des IP. Trop de broadcast ? On découpe en <strong>VLANs</strong>.
+    Les VLANs ne se parlent plus ? On ajoute un <strong>routage inter-VLAN</strong>.
+    Et si on double les câbles pour la sécurité, <strong>STP</strong> évite les boucles.</p>
+    <p><strong>Note du module :</strong> (DS + TP) / 2.</p>
+  </section>
+
+  <!-- ================= CHAPITRE 1 ================= -->
+  <section id="ch1">
+    <h2><span class="n">1</span>Introduction aux réseaux locaux</h2>
+    <p class="cle">Le switch découpe les collisions. Le routeur (ou le VLAN) découpe les diffusions.</p>
+
+    <h3>Les modèles OSI et TCP/IP</h3>
+    <table>
+      <tr><th>Couche OSI</th><th>Unité</th><th>Exemples</th><th>TCP/IP</th></tr>
+      <tr><td>7 Application, 6 Présentation, 5 Session</td><td>Données</td><td>HTTP, FTP, DNS, SMTP</td><td>Application</td></tr>
+      <tr><td>4 Transport</td><td>Segment (TCP), datagramme (UDP)</td><td>TCP, UDP</td><td>Transport</td></tr>
+      <tr><td>3 Réseau</td><td>Paquet</td><td>IP, ICMP</td><td>Internet</td></tr>
+      <tr><td>2 Liaison</td><td>Trame</td><td>Ethernet, Wi-Fi</td><td rowspan="2">Accès réseau</td></tr>
+      <tr><td>1 Physique</td><td>Bit</td><td>Câbles, signaux</td></tr>
+    </table>
+    <ul>
+      <li><strong>Encapsulation</strong> : chaque couche ajoute son en-tête. À la réception, on fait l'inverse (décapsulation).</li>
+      <li><strong>TCP</strong> : connecté, fiable, ordonné. <strong>UDP</strong> : sans connexion, rapide (voix, vidéo, DNS).</li>
+      <li><strong>LAN SOHO</strong> : une seule box fait switch, point d'accès, routeur et pare-feu.
+      <strong>LAN d'entreprise</strong> : des switches d'accès reliés à un switch d'agrégation, en étoile.</li>
+    </ul>
+
+    <h3>Les équipements (tableau à connaître)</h3>
+    <table>
+      <tr><th>Équipement</th><th>Couche</th><th>Décide avec</th><th>Domaines de collision</th><th>Domaines de diffusion</th></tr>
+      <tr><td><strong>Hub</strong></td><td>1</td><td>Rien, il répète</td><td>1 pour tous</td><td>1 pour tous</td></tr>
+      <tr><td><strong>Switch L2</strong></td><td>2</td><td>Adresse MAC</td><td>1 par port</td><td>1 en tout, ou 1 par VLAN</td></tr>
+      <tr><td><strong>Routeur</strong></td><td>3</td><td>Adresse IP</td><td>1 par interface</td><td>1 par interface</td></tr>
+      <tr><td><strong>Switch L3</strong></td><td>2 + 3</td><td>MAC et IP</td><td>1 par port</td><td>1 par VLAN / SVI</td></tr>
+    </table>
+
+    <h3>Collision et diffusion</h3>
+    <ul>
+      <li><strong>Domaine de collision</strong> : zone où deux émissions simultanées se mélangent (hub, Wi-Fi).</li>
+      <li><strong>Half-duplex</strong> : un seul parle à la fois. <strong>Full-duplex</strong> : on émet et on reçoit en même temps, sans collision.</li>
+      <li><strong>Domaine de diffusion</strong> : zone atteinte par une trame broadcast <code>FF:FF:FF:FF:FF:FF</code> (ARP, DHCP Discover).</li>
+      <li><strong>Tempête de diffusion</strong> : trop de broadcasts, le réseau sature. Causes : boucle, malware, matériel en panne.</li>
+      <li>Un routeur ne relaie pas les broadcasts. Exception utile : le relais DHCP (<code>ip helper-address</code>), qui renvoie la demande en unicast.</li>
+    </ul>
+
+    <h3>Pourquoi segmenter ?</h3>
+    <p>Pour la <strong>performance</strong>, la <strong>sécurité</strong> et la <strong>gestion</strong>.
+    Trois moyens : des routeurs (cher), des VLANs (le plus courant), un switch L3 (idéal en entreprise).</p>
+  </section>
+
+  <!-- ================= CHAPITRE 2 ================= -->
+  <section id="ch2">
+    <h2><span class="n">2</span>Ethernet (IEEE 802.3)</h2>
+    <p class="cle">Une trame fait de 64 à 1518 octets, et son format n'a pas changé depuis 1982.</p>
+
+    <h3>L'histoire en bref</h3>
+    <ul>
+      <li><strong>1973</strong> : Metcalfe et Boggs chez Xerox PARC, 2,94 Mbit/s sur un câble coaxial partagé.</li>
+      <li><strong>1982</strong> : Ethernet DIX V2 (DEC, Intel, Xerox), le format de trame actuel. <strong>1983</strong> : norme IEEE 802.3.</li>
+      <li>Topologies : bus coaxial, puis étoile avec hub, puis étoile avec switch (plus de collisions).</li>
+      <li>Ethernet a battu Token Ring, FDDI et ATM : simple, ouvert, pas cher, évolutif.</li>
+      <li>Ethernet couvre seulement les <strong>couches 1 et 2</strong>. Le Wi-Fi (802.11) n'est pas de l'Ethernet.</li>
+    </ul>
+
+    <h3>Lire un nom de standard</h3>
+    <p><code>1000BASE-T</code> = débit (1000 Mbit/s) + BASE (bande de base) + média (T = paire torsadée).</p>
+    <table>
+      <tr><th>Standard</th><th>Débit</th><th>Câble</th><th>Distance</th></tr>
+      <tr><td>10BASE-T</td><td>10 Mbit/s</td><td>Cat 3, 2 paires</td><td>100 m</td></tr>
+      <tr><td>100BASE-TX</td><td>100 Mbit/s</td><td>Cat 5, 2 paires</td><td>100 m</td></tr>
+      <tr><td>1000BASE-T</td><td>1 Gbit/s</td><td>Cat 5e, 4 paires</td><td>100 m</td></tr>
+      <tr><td>10GBASE-T</td><td>10 Gbit/s</td><td>Cat 6a, 4 paires</td><td>100 m</td></tr>
+      <tr><td>1000BASE-SX</td><td>1 Gbit/s</td><td>Fibre multimode</td><td>220 à 550 m</td></tr>
+      <tr><td>1000BASE-LX</td><td>1 Gbit/s</td><td>Fibre multimode / monomode</td><td>550 m / 5 km</td></tr>
+      <tr><td>10GBASE-SR</td><td>10 Gbit/s</td><td>Fibre multimode</td><td>26 à 400 m</td></tr>
+      <tr><td>10GBASE-LR</td><td>10 Gbit/s</td><td>Fibre monomode</td><td>10 km</td></tr>
+      <tr><td>10GBASE-ER</td><td>10 Gbit/s</td><td>Fibre monomode</td><td>40 km</td></tr>
+    </table>
+    <p class="astuce"><strong>S</strong> = short (courte portée), <strong>L</strong> = long, <strong>E</strong> = étendue. Au-delà de 100 m, c'est la fibre.</p>
+
+    <h3>L'adresse MAC</h3>
+    <ul>
+      <li>48 bits : 3 octets pour le constructeur (<strong>OUI</strong>) + 3 octets pour la carte.</li>
+      <li>Dans le premier octet, bit <strong>I/G</strong> (le dernier) : 0 = unicast, 1 = multicast ou broadcast.</li>
+      <li>Bit <strong>U/L</strong> (juste avant) : 0 = donnée par le constructeur, 1 = modifiée localement.</li>
+    </ul>
+
+    <h3>La trame Ethernet II</h3>
+    <ul class="trame">
+      <li class="hors"><b>Préambule + SFD</b>7 + 1 octets</li>
+      <li><b>MAC dest.</b>6</li>
+      <li><b>MAC source</b>6</li>
+      <li><b>EtherType</b>2</li>
+      <li class="data"><b>Données</b>46 à 1500</li>
+      <li><b>FCS</b>4</li>
+    </ul>
+    <ul>
+      <li>Le préambule et le SFD (en gris) synchronisent le récepteur. Ils ne comptent pas dans la taille et Wireshark ne les montre pas.</li>
+      <li><strong>EtherType</strong> : <code>0x0800</code> IPv4, <code>0x0806</code> ARP, <code>0x86DD</code> IPv6, <code>0x8100</code> VLAN.</li>
+      <li>Valeur ≥ 1536 : c'est un EtherType (Ethernet II). Valeur ≤ 1500 : c'est une longueur (802.3).</li>
+      <li><strong>FCS</strong> : CRC-32, il détecte les erreurs mais ne les corrige pas. La trame fausse est jetée sans prévenir.</li>
+      <li>Moins de 46 octets de données : on ajoute du <strong>bourrage</strong> (padding).</li>
+    </ul>
+
+    <h3>CSMA/CD</h3>
+    <ol>
+      <li>J'écoute. Si le câble est libre, j'émets.</li>
+      <li>J'écoute pendant que j'émets.</li>
+      <li>Collision ? J'envoie un signal de bourrage (jam).</li>
+      <li>J'attends k × 51,2 µs, avec k au hasard entre 0 et 2<sup>N</sup> − 1 (N = nombre d'essais).</li>
+      <li>J'abandonne après 16 essais.</li>
+    </ol>
+    <p>CSMA/CD ne sert qu'en <strong>half-duplex</strong>. En full-duplex, il est inutile.</p>
+
+    <h3>Les tailles</h3>
+    <ul>
+      <li><strong>64 octets minimum</strong> : la trame doit durer assez longtemps pour détecter une collision (6 + 6 + 2 + 46 + 4).</li>
+      <li><strong>1518 octets maximum</strong> : 14 d'en-tête + 1500 de données + 4 de FCS. Avec un tag VLAN : <strong>1522</strong>.</li>
+      <li><strong>MTU</strong> = 1500 (couche 3). <strong>MSS</strong> = 1500 − 20 (IP) − 20 (TCP) = <strong>1460</strong> (couche 4).</li>
+      <li><strong>Jumbo frame</strong> : 9000 octets de données, hors norme, pour les datacenters. Tout le chemin doit l'accepter.</li>
+    </ul>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi Ethernet a-t-il remplacé Token Ring, FDDI et ATM ?</summary>
+      <p>Il est simple, standard et ouvert, peu coûteux, et ses débits augmentent sans changer le format de trame. Il reste compatible avec l'ancien matériel.</p></details>
+    <details><summary>Quelle différence entre EtherType et Longueur ?</summary>
+      <p>Les deux occupent la même place. L'EtherType (≥ 1536) dit quel protocole est transporté. La longueur (≤ 1500) dit la taille des données, et c'est l'en-tête LLC qui donne le protocole.</p></details>
+    <details><summary>Pourquoi 40 octets de données demandent-ils du bourrage ?</summary>
+      <p>Il faut au moins 46 octets de données pour atteindre 64 octets de trame. On ajoute donc 6 octets.</p></details>
+    <details><summary>Pourquoi l'auto-négociation est-elle obligatoire en Gigabit ?</summary>
+      <p>Les 4 paires fonctionnent dans les deux sens en même temps. Les deux côtés doivent décider qui donne l'horloge (maître / esclave), sinon le lien ne monte pas.</p></details>
+    <details><summary>Quand utiliser des jumbo frames, et quel risque ?</summary>
+      <p>Pour le stockage (iSCSI, NFS) et les liens de datacenter. Si un seul équipement du chemin ne suit pas : fragmentation ou rejet. Le ping passe mais pas les gros fichiers.</p></details>
+  </section>
+
+  <!-- ================= CHAPITRE 3 ================= -->
+  <section id="ch3">
+    <h2><span class="n">3</span>ARP</h2>
+    <p class="cle">ARP trouve l'adresse MAC à partir de l'adresse IP. Demande en broadcast, réponse en unicast.</p>
+
+    <ul>
+      <li>Défini en 1982 (RFC 826), EtherType <code>0x0806</code>, placé entre les couches 2 et 3.</li>
+      <li>Il n'a pas d'en-tête IP, donc il n'est <strong>jamais routé</strong> : il reste dans le domaine de diffusion.</li>
+    </ul>
+
+    <h3>Cas 1 : le destinataire est dans mon réseau</h3>
+    <ol>
+      <li>PC2 regarde son <strong>cache ARP</strong>. L'adresse n'y est pas.</li>
+      <li>Il demande à tous : « qui a 192.168.1.3 ? » (MAC destination <code>FF:FF:FF:FF:FF:FF</code>, Operation = 1).</li>
+      <li>Tout le monde reçoit la demande. Seul PC3 se reconnaît.</li>
+      <li>PC3 répond à PC2 seulement, avec sa MAC (Operation = 2).</li>
+      <li>PC2 enregistre la réponse et envoie ses données. PC3 a aussi appris la MAC de PC2.</li>
+    </ol>
+
+    <h3>Cas 2 : le destinataire est dans un autre réseau</h3>
+    <p>PC2 compare avec son masque : ce n'est pas son réseau. Il fait donc un ARP sur sa <strong>passerelle</strong>, jamais sur l'IP distante.</p>
+    <table>
+      <tr><th>Dans la trame envoyée</th><th>Destination</th><th>Pendant le trajet</th></tr>
+      <tr><td><strong>Adresse MAC</strong></td><td>La passerelle (prochain saut)</td><td>Change à chaque routeur</td></tr>
+      <tr><td><strong>Adresse IP</strong></td><td>Le serveur final</td><td>Ne change pas (seul le TTL baisse)</td></tr>
+    </table>
+
+    <h3>Le message ARP : 28 octets, 9 champs</h3>
+    <ul>
+      <li>Hardware Type (1 = Ethernet), Protocol Type (<code>0x0800</code>), Hardware Size (6), Protocol Size (4), Operation (1 ou 2).</li>
+      <li>Sender MAC, Sender IP, <strong>Target MAC</strong> (à zéro dans la demande : c'est l'inconnue), Target IP.</li>
+      <li>14 + 28 = 42 octets, donc 18 octets de bourrage + 4 de FCS pour arriver à 64.</li>
+    </ul>
+
+    <h3>Le cache ARP</h3>
+    <p>Durée de vie : Windows 2 min (10 min si utilisée), Linux de 60 s à 30 min, Cisco <strong>4 heures</strong>.</p>
+    <table>
+      <tr><th>Action</th><th>Windows</th><th>Linux</th><th>Cisco</th></tr>
+      <tr><td>Afficher</td><td><code>arp -a</code></td><td><code>ip neighbour show</code></td><td><code>show ip arp</code></td></tr>
+      <tr><td>Supprimer</td><td><code>arp -d IP</code></td><td><code>ip neighbour del IP dev eth0</code></td><td><code>clear ip arp IP</code></td></tr>
+      <tr><td>Tout vider</td><td><code>arp -d *</code></td><td><code>ip -s -s neighbour flush all</code></td><td><code>clear ip arp</code></td></tr>
+    </table>
+
+    <h3>Les variantes</h3>
+    <ul>
+      <li><strong>ARP gratuit (GARP)</strong> : la machine annonce sa propre adresse (Sender IP = Target IP). Sert à détecter un conflit d'IP, mettre à jour les caches, basculer sur un serveur de secours (VRRP, HSRP).</li>
+      <li><strong>Proxy ARP</strong> : le routeur répond à la place d'une machine d'un autre réseau. Il cache une erreur de masque, donc il est déconseillé (<code>no ip proxy-arp</code>).</li>
+    </ul>
+
+    <h3>L'attaque : ARP spoofing</h3>
+    <p>ARP ne vérifie rien. Un attaquant du même LAN envoie de fausses réponses et se place entre la victime et la passerelle (<strong>homme du milieu</strong>).</p>
+    <ul>
+      <li><strong>Le signe</strong> : deux IP différentes avec la même MAC dans <code>arp -a</code>.</li>
+      <li><strong>La protection</strong> : <strong>DAI</strong> (Dynamic ARP Inspection) + <strong>DHCP snooping</strong> sur le switch. Seuls les ports vers l'infrastructure sont en <code>trust</code>.</li>
+      <li>En plus : port security, VLANs, 802.1X, chiffrement (HTTPS, SSH, VPN).</li>
+    </ul>
+<pre><code>ip dhcp snooping
+ip dhcp snooping vlan 10
+ip arp inspection vlan 10
+interface gigabitethernet 0/1
+ ip dhcp snooping trust
+ ip arp inspection trust</code></pre>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi la requête en broadcast et la réponse en unicast ?</summary>
+      <p>Au départ, on ne connaît pas la MAC du destinataire, donc on demande à tous. Celui qui répond connaît la MAC du demandeur : elle était dans la requête.</p></details>
+    <details><summary>Que vaut Target MAC dans une requête ?</summary>
+      <p><code>00:00:00:00:00:00</code>, parce que c'est justement ce qu'on cherche.</p></details>
+    <details><summary>PC2 (192.168.1.2/24) veut joindre 8.8.8.8. Il fait un ARP pour quelle IP ?</summary>
+      <p>Pour sa passerelle, 192.168.1.1. L'adresse 8.8.8.8 n'est pas dans son réseau, et un broadcast ARP ne passe pas le routeur.</p></details>
+    <details><summary>Pourquoi les entrées du cache expirent-elles ?</summary>
+      <p>Une machine peut changer d'IP ou de carte réseau. L'expiration évite de garder de fausses adresses et libère la mémoire.</p></details>
+    <details><summary>Un serveur de secours reprend l'IP du principal. Quel message envoie-t-il ?</summary>
+      <p>Un ARP gratuit. Tout le réseau remplace l'ancienne MAC par la nouvelle, sans attendre l'expiration des caches.</p></details>
+    <details><summary>Deux IP pointent vers la même MAC. Qu'en déduire ?</summary>
+      <p>Sans doute un ARP spoofing, surtout si l'une des deux est la passerelle. Cela peut aussi être normal, par exemple avec un Proxy ARP ou une machine à plusieurs IP : il faut vérifier.</p></details>
+  </section>
+
+  <!-- ================= CHAPITRE 4 ================= -->
+  <section id="ch4">
+    <h2><span class="n">4</span>La commutation Ethernet</h2>
+    <p class="cle">Le switch apprend avec la MAC source et envoie avec la MAC destination.</p>
+
+    <h3>Les trois opérations</h3>
+    <ol>
+      <li><strong>Apprentissage</strong> : il lit la MAC <strong>source</strong> et note sur quel port elle se trouve.</li>
+      <li><strong>Transmission</strong> : il lit la MAC <strong>destination</strong>.
+        <ul>
+          <li>Connue : envoi sur le bon port seulement.</li>
+          <li>Inconnue : envoi sur tous les ports sauf celui d'arrivée (<strong>flooding</strong>).</li>
+          <li>Broadcast ou multicast : envoi sur tous les ports sauf celui d'arrivée.</li>
+        </ul>
+      </li>
+      <li><strong>Vieillissement</strong> : une entrée sans trafic disparaît après <strong>300 s</strong>.</li>
+    </ol>
+    <p class="attn">Une machine qui n'a jamais rien envoyé n'est pas dans la table MAC : le switch n'apprend que des adresses sources.</p>
+
+    <h3>Table MAC ou cache ARP ?</h3>
+    <table>
+      <tr><th></th><th>Table MAC (CAM)</th><th>Cache ARP</th></tr>
+      <tr><td><strong>Où</strong></td><td>Dans le switch</td><td>Dans chaque hôte et routeur</td></tr>
+      <tr><td><strong>Associe</strong></td><td>MAC → port</td><td>IP → MAC</td></tr>
+      <tr><td><strong>Durée (Cisco)</strong></td><td>300 s</td><td>4 h</td></tr>
+      <tr><td><strong>Commande</strong></td><td><code>show mac address-table</code></td><td><code>arp -a</code>, <code>show ip arp</code></td></tr>
+    </table>
+    <ul>
+      <li>Une entrée contient : MAC, port, VLAN, type, ancienneté.</li>
+      <li><strong>Dynamique</strong> : apprise, expire, perdue au redémarrage. <strong>Statique</strong> : configurée à la main, n'expire jamais.</li>
+    </ul>
+<pre><code>show mac address-table
+clear mac address-table dynamic
+mac address-table aging-time 600
+mac address-table static 0000.5555.6666 vlan 20 interface fa0/5</code></pre>
+
+    <h3>Deux problèmes</h3>
+    <table>
+      <tr><th>Problème</th><th>Ce qui se passe</th><th>Solution</th></tr>
+      <tr><td><strong>MAC flooding</strong></td><td>Un attaquant remplit la table. Le switch diffuse alors tout, comme un hub.</td><td>Port security</td></tr>
+      <tr><td><strong>Flapping</strong></td><td>Une MAC change sans cesse de port : il y a une boucle.</td><td>Spanning Tree</td></tr>
+    </table>
+
+    <h3>Les modes de commutation</h3>
+    <table>
+      <tr><th>Mode</th><th>Envoie après</th><th>Vérifie le FCS</th><th>Latence</th></tr>
+      <tr><td><strong>Store-and-forward</strong> (par défaut)</td><td>Toute la trame</td><td>Oui</td><td>La plus élevée</td></tr>
+      <tr><td><strong>Cut-through</strong></td><td>6 octets (MAC dest.)</td><td>Non</td><td>La plus faible</td></tr>
+      <tr><td><strong>Fragment-free</strong></td><td>64 octets</td><td>Non, mais élimine les runts</td><td>Faible</td></tr>
+    </table>
+    <p>Le mode <strong>adaptatif</strong> passe tout seul du cut-through au store-and-forward quand il y a trop d'erreurs.</p>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi un switch est-il plus performant qu'un hub ?</summary>
+      <p>Il envoie la trame seulement au bon port. Chaque port a son domaine de collision et son propre débit, en full-duplex.</p></details>
+    <details><summary>Quelle différence entre table MAC et cache ARP ?</summary>
+      <p>La table MAC est dans le switch et associe MAC → port. Le cache ARP est dans l'hôte et associe IP → MAC.</p></details>
+    <details><summary>Que fait le switch si la MAC destination est inconnue ?</summary>
+      <p>Il envoie la trame sur tous les ports du VLAN, sauf celui d'arrivée. La réponse lui apprendra le bon port.</p></details>
+    <details><summary>Pourquoi le vieillissement est-il nécessaire ?</summary>
+      <p>Pour libérer la mémoire et oublier les machines déplacées ou éteintes.</p></details>
+    <details><summary>Quand préférer le cut-through ?</summary>
+      <p>Quand la latence est critique (trading, VoIP) et que les liens sont de très bonne qualité.</p></details>
+    <details><summary>Une entrée statique disparaît-elle après 300 s ?</summary>
+      <p>Non. Le vieillissement ne concerne que les entrées apprises automatiquement.</p></details>
+    <details><summary>Pourquoi pas de cut-through entre 100 Mbit/s et 1 Gbit/s ?</summary>
+      <p>Le port de sortie rapide n'aurait plus rien à envoyer au milieu de la trame. Il faut d'abord la stocker entière.</p></details>
+    <details><summary>Que cherche une attaque par saturation, et comment s'en protéger ?</summary>
+      <p>Remplir la table pour que le switch diffuse tout et que l'attaquant écoute le trafic. Protection : port security, qui limite le nombre de MAC par port.</p></details>
+  </section>
+
+  <!-- ================= CHAPITRE 5 ================= -->
+  <section id="ch5">
+    <h2><span class="n">5</span>Les VLANs</h2>
+    <p class="cle">Un VLAN = un domaine de diffusion = un sous-réseau IP.</p>
+
+    <ul>
+      <li>Un VLAN est un <strong>switch virtuel</strong> dans le switch physique. Deux VLANs ne se parlent pas, même sur le même switch.</li>
+      <li>Avantages : sécurité, performance, flexibilité, coût.</li>
+      <li>Trois types : <strong>par port</strong> (le plus courant), par adresse MAC, par protocole.</li>
+      <li>Numéros de <strong>1 à 4094</strong>. Le VLAN 1 (par défaut) et les VLANs 1002 à 1005 ne se suppriment pas.</li>
+    </ul>
+
+    <h3>Access ou trunk ?</h3>
+    <table>
+      <tr><th></th><th>Port access</th><th>Port trunk</th></tr>
+      <tr><td><strong>Relie</strong></td><td>Un PC, une imprimante</td><td>Deux switches, ou un switch et un routeur</td></tr>
+      <tr><td><strong>VLANs</strong></td><td>Un seul</td><td>Plusieurs</td></tr>
+      <tr><td><strong>Tag 802.1Q</strong></td><td>Non</td><td>Oui, sauf le VLAN natif</td></tr>
+    </table>
+<pre><code><span class="c">! 1. Créer le VLAN</span>
+vlan 10
+ name CLIENTS
+<span class="c">! 2. Port access</span>
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+<span class="c">! 3. Port trunk</span>
+interface gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ switchport trunk native vlan 99
+ switchport nonegotiate
+<span class="c">! 4. Vérifier</span>
+show vlan brief
+show interfaces trunk</code></pre>
+    <p>Sur un Catalyst 3560 ou 3750, il faut d'abord <code>switchport trunk encapsulation dot1q</code>. Sur un 2960, cette commande n'existe pas.</p>
+    <p class="attn"><code>switchport trunk allowed vlan 40</code> <strong>remplace</strong> toute la liste. Pour ajouter un VLAN : <code>allowed vlan add 40</code>.</p>
+
+    <h3>Le tag 802.1Q : 4 octets de plus</h3>
+    <ul class="trame">
+      <li><b>MAC dest.</b>6</li>
+      <li><b>MAC source</b>6</li>
+      <li class="tag"><b>Tag 802.1Q</b>4</li>
+      <li><b>EtherType</b>2</li>
+      <li class="data"><b>Données</b>46 à 1500</li>
+      <li><b>FCS</b>4 (recalculé)</li>
+    </ul>
+    <p>Dans le tag : <strong>TPID</strong> <code>0x8100</code> (16 bits), <strong>priorité</strong> (3 bits), <strong>DEI</strong> (1 bit), <strong>VLAN ID</strong> (12 bits).
+    Le switch pose le tag avant le trunk, l'autre switch le retire. Le PC ne le voit jamais.</p>
+
+    <h3>Le VLAN natif</h3>
+    <p>Sur un trunk, une trame <strong>sans tag</strong> appartient au VLAN natif (VLAN 1 par défaut). Il doit être <strong>identique des deux côtés</strong>.</p>
+    <ul>
+      <li><strong>Native VLAN mismatch</strong> : natifs différents, deux VLANs se mélangent.</li>
+      <li><strong>Double tagging</strong> : l'attaquant met deux tags. Le premier est retiré et la trame arrive dans un VLAN interdit.</li>
+      <li><strong>Bonne pratique</strong> : un VLAN natif dédié et inutilisé (999 par exemple), sans aucun poste dedans.</li>
+    </ul>
+
+    <h3>DTP, la négociation du trunk</h3>
+    <ul>
+      <li><code>trunk</code> : toujours trunk. <code>dynamic desirable</code> : propose un trunk. <code>dynamic auto</code> : accepte si on lui propose.</li>
+      <li>auto + auto = <strong>access</strong>.</li>
+      <li>Risque : le <strong>switch spoofing</strong>, un PC se fait passer pour un switch. Protection : <code>switchport nonegotiate</code>.</li>
+    </ul>
+
+    <h3>SVI et Voice VLAN</h3>
+    <ul>
+      <li><strong>SVI</strong> : interface virtuelle liée à un VLAN. Sur un switch L2, elle sert à l'administrer (SSH, SNMP). Sur un switch L3, elle sert aussi de passerelle.</li>
+      <li><strong>Voice VLAN</strong> : un téléphone IP et un PC sur un seul câble. Le PC est sans tag (VLAN 10), la voix est taguée (VLAN 100, priorité CoS 5). Le téléphone apprend son VLAN par CDP ou LLDP-MED.</li>
+    </ul>
+<pre><code>interface fa0/5
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 100</code></pre>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi deux postes de VLANs différents ne se parlent-ils pas sur le même switch ?</summary>
+      <p>Chaque VLAN est un domaine de diffusion séparé. Un switch L2 n'envoie jamais une trame d'un VLAN vers un autre : il faut un équipement de niveau 3.</p></details>
+    <details><summary>Quelle différence entre access et trunk ?</summary>
+      <p>Access : un seul VLAN, sans tag, vers un poste. Trunk : plusieurs VLANs, avec tag 802.1Q, entre équipements réseau.</p></details>
+    <details><summary>Une trame du VLAN natif a-t-elle un tag sur un trunk ?</summary>
+      <p>Non. C'est la règle du 802.1Q : toute trame sans tag est rangée dans le VLAN natif.</p></details>
+    <details><summary>Taille maximale d'une trame avec tag ?</summary>
+      <p>1522 octets : 1518 + 4.</p></details>
+    <details><summary>Quel risque avec un port laissé en dynamic auto ?</summary>
+      <p>Le switch spoofing : un attaquant négocie un trunk et accède à tous les VLANs autorisés.</p></details>
+    <details><summary>Les deux solutions pour relier deux VLANs ?</summary>
+      <p>Le router-on-a-stick et le switch de niveau 3. En entreprise, on choisit le switch de niveau 3.</p></details>
+  </section>
+
+  <!-- ================= CHAPITRE 6 ================= -->
+  <section id="ch6">
+    <h2><span class="n">6</span>Le routage inter-VLAN</h2>
+    <p class="cle">Un switch L2 ne lit jamais l'adresse IP. Pour passer d'un VLAN à l'autre, il faut un équipement de niveau 3.</p>
+
+    <table>
+      <tr><th></th><th>Routeur externe</th><th>Router-on-a-stick</th><th>Switch L3</th></tr>
+      <tr><td><strong>Liens</strong></td><td>Un par VLAN</td><td>Un seul, en trunk</td><td>Aucun, tout est interne</td></tr>
+      <tr><td><strong>Passerelle sur</strong></td><td>Interface physique</td><td>Sous-interface</td><td>SVI</td></tr>
+      <tr><td><strong>Vitesse</strong></td><td>Correcte</td><td>Limitée par le lien unique</td><td>Très rapide (matériel)</td></tr>
+      <tr><td><strong>NAT, VPN, pare-feu</strong></td><td>Oui</td><td>Oui</td><td>Limités</td></tr>
+      <tr><td><strong>Coût</strong></td><td>Élevé</td><td>Faible</td><td>Élevé</td></tr>
+      <tr><td><strong>Usage</strong></td><td>Obsolète</td><td>Petits réseaux, TP</td><td>Entreprises</td></tr>
+    </table>
+
+    <h3>Router-on-a-stick</h3>
+    <figure>
+      <svg viewBox="0 0 400 272" role="img" aria-label="PC1 dans le VLAN 10 et S1 dans le VLAN 20 sont reliés à un switch, lui-même relié au routeur par un seul lien trunk">
+        <rect x="105" y="8" width="190" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="200" y="32" text-anchor="middle" font-weight="700">Routeur (Gi0/0)</text>
+        <text x="200" y="52" text-anchor="middle" class="petit">Gi0/0.10 et Gi0/0.20</text>
+        <line x1="200" y1="66" x2="200" y2="122" stroke="#d97706" stroke-width="5"/>
+        <text x="188" y="99" text-anchor="end" class="petit">① monte, tag 10</text>
+        <text x="212" y="99" class="petit">② redescend, tag 20</text>
+        <rect x="105" y="122" width="190" height="42" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="200" y="148" text-anchor="middle" font-weight="700">Switch</text>
+        <line x1="140" y1="164" x2="90" y2="210" stroke="#334155" stroke-width="2"/>
+        <line x1="260" y1="164" x2="310" y2="210" stroke="#334155" stroke-width="2"/>
+        <text x="200" y="192" text-anchor="middle" class="petit">access, sans tag</text>
+        <rect x="8" y="210" width="164" height="54" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+        <text x="90" y="232" text-anchor="middle" font-weight="700">PC1 — VLAN 10</text>
+        <text x="90" y="252" text-anchor="middle" class="petit">192.168.1.10</text>
+        <rect x="228" y="210" width="164" height="54" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="310" y="232" text-anchor="middle" font-weight="700">S1 — VLAN 20</text>
+        <text x="310" y="252" text-anchor="middle" class="petit">10.1.0.10</text>
+      </svg>
+      <figcaption>Le paquet traverse deux fois le trunk (en orange) : c'est le <strong>hairpin routing</strong>.</figcaption>
+    </figure>
+<pre><code><span class="c">! Côté switch : le port vers le routeur</span>
+interface fa0/9
+ switchport mode trunk
+
+<span class="c">! Côté routeur : pas d'IP sur Gi0/0</span>
+interface gi0/0
+ no shutdown
+interface gi0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.1.1 255.255.255.0
+interface gi0/0.20
+ encapsulation dot1Q 20
+ ip address 10.1.0.1 255.255.255.0</code></pre>
+    <ul>
+      <li>L'<code>encapsulation</code> se tape <strong>avant</strong> l'adresse IP.</li>
+      <li>Pour router le VLAN natif : <code>encapsulation dot1Q 99 native</code>.</li>
+      <li>Au ping, un TTL de 127 au lieu de 128 prouve que le paquet a traversé un routeur.</li>
+    </ul>
+
+    <h3>Switch de niveau 3</h3>
+<pre><code><span class="c">! VLANs et ports access déjà créés</span>
+ip routing
+interface vlan 10
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 10.1.0.1 255.255.255.0
+ no shutdown</code></pre>
+    <p class="attn">L'oubli classique en TP : <code>ip routing</code>. Sans elle, les SVI répondent au ping mais rien ne passe d'un VLAN à l'autre.</p>
+    <p>Une SVI est <strong>up/up</strong> si : le VLAN existe, au moins un port actif est dedans, et elle n'est pas en <code>shutdown</code>.</p>
+    <p>Vérifier : <code>show vlan brief</code>, <code>show ip interface brief</code>, <code>show ip route</code>.</p>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi l'interface physique n'a-t-elle pas d'IP en router-on-a-stick ?</summary>
+      <p>Elle sert seulement de support au trunk. Ce sont les sous-interfaces, une par VLAN, qui portent les passerelles.</p></details>
+    <details><summary>Que fait encapsulation dot1Q 10 ?</summary>
+      <p>Elle lie la sous-interface au VLAN 10 : elle traite les trames avec le tag 10 et met ce tag sur celles qu'elle envoie.</p></details>
+    <details><summary>Combien de fois un paquet PC1 → S1 traverse-t-il le trunk ?</summary>
+      <p>Deux fois : il monte avec le tag 10 et redescend avec le tag 20. Ce demi-tour ressemble à une épingle à cheveux (hairpin).</p></details>
+    <details><summary>Une SVI est down/down avec une IP correcte. Trois causes ?</summary>
+      <p>Le VLAN n'a pas été créé, aucun port n'est dans ce VLAN, ou tous ses ports sont éteints.</p></details>
+    <details><summary>Quelle commande active le routage sur un switch L3 ?</summary>
+      <p><code>ip routing</code></p></details>
+    <details><summary>Quand préfère-t-on encore un routeur ?</summary>
+      <p>Quand on a besoin de NAT, VPN ou pare-feu, ou dans un petit réseau avec peu de budget.</p></details>
+  </section>
+
+  <!-- ================= CHAPITRE 7 ================= -->
+  <section id="ch7">
+    <h2><span class="n">7</span>Spanning Tree Protocol (STP)</h2>
+    <p class="cle">STP garde les câbles de secours branchés, mais bloque des ports pour supprimer les boucles.</p>
+
+    <h3>Le problème</h3>
+    <p>Une trame Ethernet n'a <strong>pas de TTL</strong> : dans une boucle, elle tourne sans fin. Trois effets :</p>
+    <ul>
+      <li><strong>Tempête de diffusion</strong> : les liens et les processeurs saturent.</li>
+      <li><strong>Table MAC instable</strong> : la même MAC change sans cesse de port.</li>
+      <li><strong>Copies multiples</strong> : chaque poste reçoit plusieurs fois la même trame.</li>
+    </ul>
+    <p>Trames concernées : <strong>BUM</strong> (Broadcast, Unknown unicast, Multicast). Deux câbles entre deux switches suffisent à faire une boucle.</p>
+
+    <h3>Les 5 étapes</h3>
+    <ol>
+      <li><strong>Élire le pont racine</strong> : le plus petit BID gagne.</li>
+      <li><strong>Port racine (RP)</strong> : un par switch non racine, celui au coût le plus faible vers la racine.</li>
+      <li><strong>Port désigné (DP)</strong> : un par liaison. Tous les ports de la racine sont désignés.</li>
+      <li><strong>Bloquer</strong> tous les autres ports (ports alternatifs).</li>
+      <li><strong>Surveiller</strong> et recalculer en cas de panne.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 400 268" role="img" aria-label="Triangle de trois switches : SW1 est la racine, SW2 garde un port désigné vers SW3, et le port de SW3 vers SW2 est bloqué">
+        <line x1="180" y1="56" x2="80" y2="200" stroke="#059669" stroke-width="4"/>
+        <line x1="220" y1="56" x2="320" y2="200" stroke="#059669" stroke-width="4"/>
+        <line x1="140" y1="222" x2="260" y2="222" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 6"/>
+        <rect x="125" y="8" width="150" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="200" y="29" text-anchor="middle" font-weight="700">SW1 — racine</text>
+        <text x="200" y="48" text-anchor="middle" class="petit">plus petit BID</text>
+        <rect x="8" y="198" width="132" height="50" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="74" y="228" text-anchor="middle" font-weight="700">SW2</text>
+        <rect x="260" y="198" width="132" height="50" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="326" y="228" text-anchor="middle" font-weight="700">SW3</text>
+        <text x="146" y="80" text-anchor="end" font-weight="700">DP</text>
+        <text x="254" y="80" font-weight="700">DP</text>
+        <text x="78" y="180" text-anchor="end" font-weight="700">RP</text>
+        <text x="322" y="180" font-weight="700">RP</text>
+        <text x="154" y="212" font-weight="700">DP</text>
+        <circle cx="260" cy="222" r="11" fill="#dc2626"/>
+        <path d="M255 217l10 10M265 217l-10 10" stroke="#fff" stroke-width="2.5"/>
+        <text x="200" y="262" text-anchor="middle" class="petit">port de SW3 bloqué</text>
+      </svg>
+      <figcaption>Tous les liens ont le même coût. Entre SW2 et SW3, SW2 a le plus petit BID : il garde le DP et SW3 bloque son port.</figcaption>
+    </figure>
+
+    <h3>Le BID (identifiant du switch)</h3>
+    <ul>
+      <li>8 octets : <strong>priorité</strong> (2 octets) + <strong>adresse MAC</strong> (6 octets).</li>
+      <li>Priorité par défaut <strong>32768</strong>, par pas de <strong>4096</strong>. On compare la priorité d'abord, la MAC ensuite.</li>
+      <li>Cisco ajoute le numéro de VLAN : 32768 + 1 = <strong>32769</strong> dans le VLAN 1.</li>
+    </ul>
+
+    <h3>Le coût</h3>
+    <table>
+      <tr><th>Débit</th><th>Coût</th></tr>
+      <tr><td>10 Mbit/s</td><td>100</td></tr>
+      <tr><td>100 Mbit/s</td><td>19</td></tr>
+      <tr><td>1 Gbit/s</td><td>4</td></tr>
+      <tr><td>10 Gbit/s</td><td>2</td></tr>
+    </table>
+    <p>La racine annonce 0. Chaque switch ajoute le coût du port <strong>d'arrivée</strong> du BPDU.</p>
+    <p><strong>En cas d'égalité</strong>, dans l'ordre : coût le plus bas, BID du voisin le plus bas, priorité du port voisin la plus basse, numéro du port voisin le plus bas.</p>
+
+    <h3>Les BPDU</h3>
+    <p>Ce sont les messages de STP. Ils contiennent : Root ID, coût vers la racine, Bridge ID, Port ID et les minuteurs.
+    Au démarrage, chaque switch se croit racine. S'il reçoit un Root ID plus petit, il l'adopte. Ensuite, seule la racine crée des BPDU, toutes les 2 s.</p>
+
+    <h3>Les états d'un port</h3>
+    <table>
+      <tr><th>État</th><th>Apprend les MAC</th><th>Transmet</th><th>Durée</th></tr>
+      <tr><td>Désactivé</td><td>Non</td><td>Non</td><td>—</td></tr>
+      <tr><td>Blocage</td><td>Non</td><td>Non</td><td>Jusqu'à 20 s (Max Age)</td></tr>
+      <tr><td>Écoute</td><td>Non</td><td>Non</td><td>15 s</td></tr>
+      <tr><td>Apprentissage</td><td><strong>Oui</strong></td><td>Non</td><td>15 s</td></tr>
+      <tr><td>Transmission</td><td>Oui</td><td><strong>Oui</strong></td><td>—</td></tr>
+    </table>
+    <ul>
+      <li>Minuteurs : <strong>Hello 2 s</strong>, <strong>Max Age 20 s</strong>, <strong>Forward Delay 15 s</strong>.</li>
+      <li>Port qui démarre : 15 + 15 = <strong>30 s</strong>. Panne distante : 20 + 30 = <strong>50 s</strong>.</li>
+    </ul>
+
+    <h3>Configuration Cisco</h3>
+<pre><code><span class="c">! Choisir la racine (et une remplaçante)</span>
+spanning-tree vlan 1 root primary
+spanning-tree vlan 1 root secondary
+<span class="c">! ou fixer la priorité</span>
+spanning-tree vlan 1 priority 4096
+<span class="c">! Ports vers les PC uniquement</span>
+interface range fa0/1 - 24
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+<span class="c">! Vérifier</span>
+show spanning-tree</code></pre>
+    <ul>
+      <li><strong>PortFast</strong> : le port passe tout de suite en transmission. Jamais entre deux switches.</li>
+      <li><strong>BPDU Guard</strong> : coupe le port (err-disabled) si un switch y est branché.</li>
+    </ul>
+
+    <h3>Les versions</h3>
+    <table>
+      <tr><th>Version</th><th>Origine</th><th>Arbre</th><th>Vitesse</th></tr>
+      <tr><td>STP (802.1D)</td><td>IEEE</td><td>Un seul</td><td>Lente (30 à 50 s)</td></tr>
+      <tr><td>PVST</td><td>Cisco (trunks ISL)</td><td>Un par VLAN</td><td>Lente</td></tr>
+      <tr><td>PVST+</td><td>Cisco (trunks 802.1Q)</td><td>Un par VLAN</td><td>Lente</td></tr>
+      <tr><td>Rapid PVST+</td><td>Cisco</td><td>Un par VLAN</td><td>Rapide</td></tr>
+      <tr><td>RSTP (802.1w)</td><td>IEEE</td><td>Un seul</td><td>Rapide (1 à 2 s)</td></tr>
+      <tr><td>MSTP (802.1s)</td><td>IEEE</td><td>Un par groupe de VLANs</td><td>Rapide</td></tr>
+    </table>
+
+    <h3>Questions de révision</h3>
+    <details><summary>Pourquoi une boucle est-elle plus dangereuse en Ethernet qu'en IP ?</summary>
+      <p>Un paquet IP a un TTL : il finit par être détruit. Une trame Ethernet n'en a pas : elle tourne et se multiplie sans fin.</p></details>
+    <details><summary>Deux switches ont la priorité 32768. Lequel devient racine ?</summary>
+      <p>Celui qui a la plus petite adresse MAC.</p></details>
+    <details><summary>Combien de ports racine sur un switch non racine ? Et sur la racine ?</summary>
+      <p>Un seul sur un switch non racine. Aucun sur la racine : tous ses ports sont désignés.</p></details>
+    <details><summary>Deux chemins de coût 19 et 100 : quel port devient racine ?</summary>
+      <p>Celui du chemin de coût 19, le plus faible.</p></details>
+    <details><summary>Quels sont les deux états transitoires ?</summary>
+      <p>Écoute puis apprentissage, 15 s chacun, donc 30 s en tout.</p></details>
+    <details><summary>Pourquoi toujours mettre BPDU Guard avec PortFast ?</summary>
+      <p>PortFast saute les vérifications. Si quelqu'un branche un switch, une boucle peut se créer aussitôt. BPDU Guard coupe le port dès qu'un BPDU arrive.</p></details>
+    <details><summary>Les trois limites de l'arbre unique, et les solutions ?</summary>
+      <p>Bande passante gaspillée, chemins trop longs, pannes non isolées. Solution : un arbre par VLAN (PVST+, Rapid PVST+). Pour la lenteur : RSTP.</p></details>
+  </section>
+
+  <!-- ================= MÉMO ================= -->
+  <section id="memo">
+    <h2>Mémo : les chiffres à connaître</h2>
+    <table>
+      <tr><th>Quoi</th><th>Valeur</th></tr>
+      <tr><td>Adresse MAC</td><td>48 bits (6 octets)</td></tr>
+      <tr><td>Trame Ethernet</td><td>64 à 1518 octets, 1522 avec tag</td></tr>
+      <tr><td>Données d'une trame</td><td>46 à 1500 octets</td></tr>
+      <tr><td>MTU / MSS</td><td>1500 / 1460 octets</td></tr>
+      <tr><td>Paire torsadée</td><td>100 m maximum (Cat 8 : 30 m)</td></tr>
+      <tr><td>EtherType</td><td>0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6, 0x8100 VLAN</td></tr>
+      <tr><td>Message ARP</td><td>28 octets, Operation 1 = demande, 2 = réponse</td></tr>
+      <tr><td>Table MAC / cache ARP Cisco</td><td>300 s / 4 h</td></tr>
+      <tr><td>Tag 802.1Q</td><td>4 octets, VLAN 1 à 4094</td></tr>
+      <tr><td>Priorité STP</td><td>32768, par pas de 4096</td></tr>
+      <tr><td>Coûts STP (10 M, 100 M, 1 G, 10 G)</td><td>100, 19, 4, 2</td></tr>
+      <tr><td>Hello / Max Age / Forward Delay</td><td>2 s / 20 s / 15 s</td></tr>
+      <tr><td>Convergence STP</td><td>30 s, jusqu'à 50 s</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <p>Résumé de révision d'après le cours R1.03 de D. Marinca et A. Benallegue (IUT de Vélizy, 2026-2027).</p>
+</footer>
+
+</body>
+</html>

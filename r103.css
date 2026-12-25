@@ -1,0 +1,74 @@
+/* r103.css — compléments de style.css pour la page de révision R1.03 */
+
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 64px; }
+h2 { line-height: 1.25; }
+
+/* sous-titre lisible sur le dégradé */
+header.hero p { color: #fff; }
+
+/* menu : une seule ligne qui défile sur téléphone */
+nav.menu { scrollbar-width: none; }
+
+/* phrase à retenir en haut de chaque chapitre */
+.cle {
+  background: #eef2ff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  color: var(--encre);
+  font-weight: 600;
+}
+
+/* trame Ethernet : des blocs côte à côte */
+.trame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 14px 0;
+  list-style: none;
+}
+.trame li {
+  flex: 1 1 88px;
+  margin: 0;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #e0e7ff;
+  color: var(--encre);
+  text-align: center;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+.trame li b { display: block; }
+.trame .hors { background: #e2e8f0; color: var(--ardoise); }
+.trame .tag { background: #fde68a; }
+.trame .data { flex-grow: 2; background: #cffafe; }
+
+/* schémas SVG */
+figure { margin: 18px auto; max-width: 520px; }
+figure svg { display: block; width: 100%; height: auto; }
+figure text { font-family: inherit; font-size: 13px; fill: #0f172a; }
+figure .petit { font-size: 12px; fill: #334155; }
+figcaption { text-align: center; color: var(--ardoise); font-size: .9rem; margin-top: 6px; }
+
+/* questions / réponses dépliables */
+details {
+  background: var(--nuage);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--encre); }
+details[open] summary { color: var(--indigo); }
+
+pre .c { color: #94a3b8; }
+
+@media (max-width: 640px) {
+  nav.menu { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  nav.menu a { white-space: nowrap; padding: 10px 13px; }
+  table { white-space: normal; }
+  /* colonnes étroites : on voit qu'il en reste à droite */
+  th, td { min-width: 88px; padding: 9px 8px; }
+  table { font-size: .86rem; }
+}
